@@ -302,7 +302,7 @@
       for (let n = 1; T.en[`hero.w${n}`]; n++) { S.textContent = sub(n); max = Math.max(max, S.offsetHeight); }
       S.textContent = keep; S.style.minHeight = `${max}px`;
     }
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const still = false; // always animate the hero (the owner wants it moving even when the OS turns animations off)
     const TYPE = 85, DEL = 45, HOLD = 1800, GAP = 350;
     let i = 0, timer, run = 0;
     const words = () => { const out = []; for (let n = 1; T.en[`hero.w${n}`]; n++) out.push(t(`hero.w${n}`)); return out; };
@@ -372,7 +372,7 @@
     }
     return {
       refresh() { pings.forEach((_, k) => paint(k)); },
-      start() { clearInterval(timer); this.refresh(); if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) timer = setInterval(step, 2200); },
+      start() { clearInterval(timer); this.refresh(); timer = setInterval(step, 2200); },
     };
   })();
   if (orbit) orbit.start();

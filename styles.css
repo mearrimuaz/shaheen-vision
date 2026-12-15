@@ -504,7 +504,6 @@ html[lang="ar"] .quick button { font-family: var(--body); font-size: 12.5px; }
   .hud span { font-size: 9px; letter-spacing: .06em; }
   .hud .tl, .hud .tr { top: -16px; } .hud .bl, .hud .br { bottom: -16px; }
 }
-@media (prefers-reduced-motion: reduce) { .hud .rec::before { animation: none; } }
 
 .brand-name { direction: ltr; unicode-bidi: isolate; }
 .brand-name span { margin-inline-start: 0; margin-left: .32em; }
@@ -568,7 +567,6 @@ html[dir="rtl"] .svc .pj-tech { justify-content: flex-end; }
 @keyframes shine { to { background-position: 200% center; } }
 .caret { display: inline-block; width: 3px; height: .95em; vertical-align: -.1em; margin-inline-start: .12em; border-radius: 999px; background: #fbbf24; animation: caretBlink 1s step-end infinite; }
 @keyframes caretBlink { 0%, 45% { opacity: 1; } 55%, 100% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .text-shine, .caret { animation: none; } }
 /* ---------- orbiting status labels around the hero logo ---------- */
 .eye { container-type: inline-size; }
 .orbit { position: absolute; inset: 0; pointer-events: none; animation: orbitSpin 48s linear infinite; z-index: 3; }
@@ -595,7 +593,6 @@ html[dir="rtl"] .orbit .ping { left: 0; right: auto; }
   .orbit .ping { font-size: 10px; padding: 5px 8px; gap: 6px; }
   html[lang="ar"] .orbit .ping { font-size: 11px; }
 }
-@media (prefers-reduced-motion: reduce) { .orbit, .orbit .ping { animation: none; } }
 
 /* ---------- theme toggle button ---------- */
 .theme-btn { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 3px; background: var(--paper); color: var(--ink); cursor: pointer; transition: background .2s, color .2s; }
@@ -780,4 +777,3 @@ html[data-theme="dark"] .ink em { color: var(--copper-2); }
 @keyframes armA { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(22deg); } }
 @keyframes armB { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(38deg); } }
 
-@media (prefers-reduced-motion: reduce) { .ringc, .sc * { animation: none !important; } }
