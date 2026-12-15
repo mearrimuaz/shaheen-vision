@@ -172,7 +172,7 @@
     btn: document.getElementById("botBtn"), panel: document.getElementById("botPanel"), log: document.getElementById("botLog"),
     form: document.getElementById("botForm"), text: document.getElementById("botText"), teaser: document.getElementById("botTeaser"),
   };
-  const TOPICS = ["what", "cams", "pilot", "price", "privacy", "ind", "alerts", "human"];
+  const TOPICS = ["what", "svc", "cams", "pilot", "price", "privacy", "ind", "alerts", "human"];
   const WA_ICON = document.querySelector(".wa-ico").outerHTML;
   let botTimer;
 
@@ -190,7 +190,8 @@
   function answerHtml(topic) {
     let html = escapeHtml(topic ? t(`bot.t.${topic}.a`) : t("bot.fallback"));
     if (!topic || ["human", "price"].includes(topic)) html += `<br><a class="act wa" href="${waLink()}" target="_blank" rel="noopener noreferrer">${WA_ICON}${escapeHtml(t("bot.wa"))}</a>`;
-    if (["pilot", "price", "what"].includes(topic)) html += `<br><a class="act go" href="#contact" data-close>${escapeHtml(t("bot.form"))} →</a>`;
+    if (topic === "svc") html += `<br><a class="act go" href="#services" data-close>${escapeHtml(t("nav.services"))} →</a>`;
+    if (["pilot", "price", "what", "svc"].includes(topic)) html += `<br><a class="act go" href="#contact" data-close>${escapeHtml(t("bot.form"))} →</a>`;
     return html;
   }
   function render() {

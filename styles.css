@@ -510,3 +510,51 @@ html[lang="ar"] .quick button { font-family: var(--body); font-size: 12.5px; }
 .brand-name span { margin-inline-start: 0; margin-left: .32em; }
 .langs { border-radius: 3px; } .langs button { border-radius: 2px; }
 
+
+/* ---------- services (dark tactical band) ---------- */
+.svc-sect { position: relative; color: #ecfdf5; background:
+  linear-gradient(rgba(167, 243, 208, .05) 1px, transparent 1px) 0 0 / 48px 48px,
+  linear-gradient(90deg, rgba(167, 243, 208, .05) 1px, transparent 1px) 0 0 / 48px 48px,
+  linear-gradient(160deg, #022c22 0%, #064e3b 100%); }
+.svc-sect .kicker { color: #fcd34d; }
+.svc-sect .kicker::before { color: #6ee7b7; }
+.svc-sect h2 { color: #fff; }
+.svc-sect em { color: #fbbf24; }
+.svc-sect .muted { color: #a7f3d0; }
+.svc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.svc { --brk: #fbbf24; position: relative; padding: 24px 22px 22px; display: flex; flex-direction: column; gap: 10px;
+  background-color: rgba(2, 44, 34, .55); border: 1px solid rgba(167, 243, 208, .16); border-radius: 4px; transition: border-color .2s, transform .2s, background-color .2s;
+  background-image:
+    linear-gradient(var(--brk), var(--brk)), linear-gradient(var(--brk), var(--brk)),
+    linear-gradient(var(--brk), var(--brk)), linear-gradient(var(--brk), var(--brk));
+  background-size: 14px 2px, 2px 14px, 14px 2px, 2px 14px;
+  background-position: 0 0, 0 0, 100% 100%, 100% 100%;
+  background-repeat: no-repeat; }
+.svc:hover { transform: translateY(-3px); border-color: rgba(251, 191, 36, .55); background-color: rgba(2, 44, 34, .8); }
+.svc-ic { width: 46px; height: 46px; display: grid; place-items: center; color: #fbbf24; border: 1px solid rgba(251, 191, 36, .45); background: rgba(251, 191, 36, .08);
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); }
+.svc-ic svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.svc h3 { color: #fff; font-size: 1.1rem; margin-top: 4px; }
+.svc p { color: #a7f3d0; font-size: 14.5px; line-height: 1.55; }
+.svc .pj-tech { margin: auto 0 0; padding-top: 10px; }
+html[dir="rtl"] .svc .pj-tech { justify-content: flex-end; }
+.svc .pj-tech li { background: rgba(167, 243, 208, .1); color: #d1fae5; }
+.svc-cta { margin-top: 34px; text-align: center; }
+@media (max-width: 1180px) { .svc-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .svc-grid { grid-template-columns: 1fr; } }
+
+/* header: switch to the burger menu earlier now that there are 8 links */
+@media (max-width: 1240px) {
+  .burger { display: flex; }
+  .hide-sm { display: none; }
+  .links { position: fixed; inset: 72px 0 auto 0; flex-direction: column; gap: 0; background: var(--paper); border-bottom: 1px solid var(--line); padding: 8px 20px 18px; transform: translateY(-120%); transition: transform .3s; box-shadow: 0 20px 30px -20px rgba(2, 44, 34, .35); }
+  .links.open { transform: none; }
+  .links a { padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+  .links a::after { display: none; }
+  .top-actions { margin-inline-start: auto; }
+}
+@media (min-width: 1241px) {
+  .links { gap: 18px; }
+  .links a { letter-spacing: .06em; font-size: 12px; }
+  .top .btn { white-space: nowrap; }
+}
