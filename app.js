@@ -60,7 +60,7 @@
     document.querySelectorAll("[data-i18n-aria]").forEach((el) => { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
     // WhatsApp links open with a ready greeting in the visitor's language
     document.querySelectorAll("[data-wa]").forEach((a) => { a.href = waLink(); });
-    if (window.botReset) window.botReset();
+    if (window.botRefresh) window.botRefresh();
     document.querySelectorAll(".langs button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
     showIndustry(industry, false);
   }
@@ -176,44 +176,59 @@
   const WA_ICON = document.querySelector(".wa-ico").outerHTML;
   let botTimer;
 
+  // The conversation is kept as data (topics, not text), so switching language re-translates it in place.
+  // me: { who: "me", topic } for a tapped question, { who: "me", text } for typed text; bot: { who: "bot", topic }
+  let history = [];
+  let pending = false;
+
   function add(html, who) {
     const m = document.createElement("div");
     m.className = `msg ${who === "me" ? "me" : "bot-m"}`;
     m.innerHTML = html;
     bot.log.appendChild(m);
-    bot.log.scrollTop = bot.log.scrollHeight;
-    return m;
   }
-  function quickReplies() {
-    const q = document.createElement("div");
-    q.className = "quick";
-    TOPICS.forEach((k) => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.textContent = t(`bot.t.${k}.q`);
-      b.addEventListener("click", () => ask(t(`bot.t.${k}.q`), k));
-      q.appendChild(b);
-    });
-    bot.log.appendChild(q);
-    bot.log.scrollTop = bot.log.scrollHeight;
-  }
-  function answer(topic) {
+  function answerHtml(topic) {
     let html = escapeHtml(topic ? t(`bot.t.${topic}.a`) : t("bot.fallback"));
     if (!topic || ["human", "price"].includes(topic)) html += `<br><a class="act wa" href="${waLink()}" target="_blank" rel="noopener noreferrer">${WA_ICON}${escapeHtml(t("bot.wa"))}</a>`;
     if (["pilot", "price", "what"].includes(topic)) html += `<br><a class="act go" href="#contact" data-close>${escapeHtml(t("bot.form"))} →</a>`;
-    add(html, "bot");
-    quickReplies();
+    return html;
   }
-  function ask(question, topic) {
-    bot.log.querySelectorAll(".quick").forEach((q) => q.remove());
-    add(escapeHtml(question), "me");
-    const typing = document.createElement("div");
-    typing.className = "typing";
-    typing.innerHTML = "<span></span><span></span><span></span>";
-    bot.log.appendChild(typing);
+  function render() {
+    bot.log.innerHTML = "";
+    add(escapeHtml(t("bot.hello")), "bot");
+    history.forEach((h) => {
+      if (h.who === "me") add(escapeHtml(h.text ?? t(`bot.t.${h.topic}.q`)), "me");
+      else add(answerHtml(h.topic), "bot");
+    });
+    if (pending) {
+      const typing = document.createElement("div");
+      typing.className = "typing";
+      typing.innerHTML = "<span></span><span></span><span></span>";
+      bot.log.appendChild(typing);
+    } else {
+      const q = document.createElement("div");
+      q.className = "quick";
+      TOPICS.forEach((k) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = t(`bot.t.${k}.q`);
+        b.addEventListener("click", () => ask({ who: "me", topic: k }, k));
+        q.appendChild(b);
+      });
+      bot.log.appendChild(q);
+    }
     bot.log.scrollTop = bot.log.scrollHeight;
+  }
+  function ask(entry, topic) {
+    history.push(entry);
+    pending = true;
+    render();
     clearTimeout(botTimer);
-    botTimer = setTimeout(() => { typing.remove(); answer(topic === undefined ? match(question) : topic); }, 650);
+    botTimer = setTimeout(() => {
+      pending = false;
+      history.push({ who: "bot", topic: topic === undefined ? match(entry.text) : topic });
+      render();
+    }, 650);
   }
   // free text → the topic whose keywords appear most (current language + English)
   function match(q) {
@@ -226,13 +241,15 @@
     });
     return best;
   }
+  // called on every language change: same conversation, new language
+  window.botRefresh = render;
+  // the ↻ button: start a fresh conversation
   window.botReset = () => {
     clearTimeout(botTimer);
-    bot.log.innerHTML = "";
-    add(escapeHtml(t("bot.hello")), "bot");
-    quickReplies();
-  };
-  function openBot(open) {
+    history = [];
+    pending = false;
+    render();
+  };  function openBot(open) {
     bot.panel.hidden = !open;
     bot.btn.setAttribute("aria-expanded", String(open));
     bot.btn.setAttribute("aria-label", t(open ? "bot.close" : "bot.open"));
@@ -249,7 +266,7 @@
     const q = bot.text.value.trim();
     if (!q) return;
     bot.text.value = "";
-    ask(q);
+    ask({ who: "me", text: q });
   });
   bot.log.addEventListener("click", (e) => { if (e.target.closest("[data-close]")) openBot(false); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !bot.panel.hidden) openBot(false); });
