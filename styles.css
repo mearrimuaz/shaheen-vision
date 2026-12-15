@@ -558,3 +558,12 @@ html[dir="rtl"] .svc .pj-tech { justify-content: flex-end; }
   .links a { letter-spacing: .06em; font-size: 12px; }
   .top .btn { white-space: nowrap; }
 }
+
+/* ---------- rotating hero headline ---------- */
+.hero h1.rot { display: block; }
+.rot-a { display: inline; }
+.rot-a.in { animation: rotIn .45s ease both; }
+@keyframes rotIn { from { opacity: 0; filter: blur(4px); } to { opacity: 1; filter: none; } }
+.caret { display: inline-block; width: .09em; height: .9em; margin-inline-start: .08em; vertical-align: -.08em; background: #fbbf24; animation: caretBlink 1s steps(2, start) infinite; }
+@keyframes caretBlink { to { visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { .rot-a.in { animation: none; } .caret { animation: none; } }
