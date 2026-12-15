@@ -9,6 +9,7 @@ window.SHAHEEN_I18N = {
       solutions: "Solutions",
       command: "Command Center",
       deployment: "Deployment",
+      leadership: "Leadership",
       pilot: "7-Day Pilot",
       bookDemo: "Book a Demo"
     },
@@ -169,8 +170,26 @@ window.SHAHEEN_I18N = {
         "Process raw video on local edge nodes and sync only lightweight metadata, alerts, and analytics to your central cloud dashboard.",
       d3List: ["95% less bandwidth usage", "Centralized HQ analytics", "Local privacy + cloud convenience"]
     },
+    leadership: {
+      kicker: "05 / LEADERSHIP",
+      title: "Led by Computer Vision Research & Real-World Engineering",
+      role: "FOUNDER & CEO",
+      name: "Muaz Mearri",
+      headline: "Computer Vision Ph.D. Researcher · Istanbul Technical University (ITU)",
+      bio1:
+        "Muaz Mearri is the Founder and CEO of Shaheen Vision and a Ph.D. researcher in Computer Science at Istanbul Technical University (ITU). He holds an M.Sc. in Information and Communication Engineering from ITU and a B.Sc. in Mechatronics Engineering from Yildiz Technical University (GPA 3.54/4.0, ranked 2nd of 120, High Honour).",
+      bio2:
+        "Bridging cutting-edge deep learning research—including peer-reviewed IEEE publications in foundation models, segmentation, and real-time object tracking—with hands-on NVIDIA Jetson edge AI, robotics, and autonomous drone systems, he leads Shaheen Vision's mission to make enterprise video intelligence accurate, private, and effortlessly deployable.",
+      cred1: "Ph.D. Computer Science · ITU",
+      cred2: "3 IEEE Publications",
+      cred3: "Edge AI & NVIDIA Jetson",
+      cred4: "Istanbul, Turkey",
+      btnEmail: "Email CEO",
+      btnLinkedin: "LinkedIn",
+      btnPortfolio: "Research Portfolio"
+    },
     pilot: {
-      kicker: "05 / RISK-FREE 7-DAY PILOT",
+      kicker: "06 / RISK-FREE 7-DAY PILOT",
       title: "Test Shaheen Vision Live on Your Own Cameras",
       subtitle:
         "Don't rely on generic slides. Connect 2–4 of your real cameras for 7 days free and receive a full operational value report before committing.",
@@ -219,6 +238,7 @@ window.SHAHEEN_I18N = {
       solutions: "الحلول",
       command: "مركز القيادة",
       deployment: "النشر",
+      leadership: "القيادة",
       pilot: "تجربة 7 أيام",
       bookDemo: "احجز عرضاً مباشراً"
     },
@@ -379,8 +399,26 @@ window.SHAHEEN_I18N = {
         "معالجة الفيديو الخام محلياً ومزامنة البيانات التحليلية والتنبيهات الخفيفة فقط إلى لوحة القيادة السحابية.",
       d3List: ["توفير 95% من استهلاك الإنترنت", "تحليلات مركزية للإدارة العليا", "خصوصية محلية + سهولة السحابة"]
     },
+    leadership: {
+      kicker: "05 / القيادة التنفيذية",
+      title: "قيادة تجمع بين أبحاث الرؤية الحاسوبية والهندسة التطبيقية",
+      role: "المؤسس والرئيس التنفيذي (CEO)",
+      name: "معاذ معري",
+      headline: "باحث دكتوراه في الرؤية الحاسوبية · جامعة إسطنبول التقنية (ITU)",
+      bio1:
+        "معاذ معري هو المؤسس والرئيس التنفيذي لشركة شاهين فيجن، وباحث دكتوراه في علوم الحاسوب بجامعة إسطنبول التقنية (ITU). حاصل على ماجستير في هندسة المعلومات والاتصالات من جامعة إسطنبول التقنية، وبكالوريوس في هندسة الميكاترونكس من جامعة يلدز التقنية (بمعدل 3.54/4.0، المرتبة الثانية من أصل 120 بمرتبة الشرف العليا).",
+      bio2:
+        "يجمع بين أحدث أبحاث التعلم العميق—مع أبحاث محكّمة في مؤتمرات IEEE حول النماذج التأسيسية والتتبع البصري الفوري—وبين الخبرة العملية في أنظمة الذكاء الاصطناعي الطرفي (NVIDIA Jetson) والروبوتات والطائرات المسيّرة، ليقود رؤية شاهين فيجن نحو ذكاء فيديو مؤسسي دقيق وآمن وسهل النشر.",
+      cred1: "دكتوراه علوم الحاسوب · ITU",
+      cred2: "3 أبحاث محكّمة (IEEE)",
+      cred3: "الذكاء الطرفي NVIDIA Jetson",
+      cred4: "إسطنبول، تركيا",
+      btnEmail: "تواصل مع الرئيس التنفيذي",
+      btnLinkedin: "لينكدإن",
+      btnPortfolio: "الملف البحثي"
+    },
     pilot: {
-      kicker: "05 / تجربة مجانية لـ 7 أيام",
+      kicker: "06 / تجربة مجانية لـ 7 أيام",
       title: "جرّب شاهين فيجن مباشرة على كاميراتك الحقيقية",
       subtitle:
         "اربط 2 إلى 4 من كاميراتك الحالية لمدة 7 أيام مجاناً واحصل على تقرير أداء حقيقي قبل أي التزام.",
@@ -429,6 +467,7 @@ window.SHAHEEN_I18N = {
       solutions: "Çözümler",
       command: "Komuta Merkezi",
       deployment: "Kurulum",
+      leadership: "Liderlik",
       pilot: "7 Günlük Pilot",
       bookDemo: "Demo Talep Et"
     },
@@ -589,8 +628,26 @@ window.SHAHEEN_I18N = {
         "Ham video yerel uç cihazlarda işlenir; yalnızca hafif analiz verileri ve uyarılar merkezi bulut paneline aktarılır.",
       d3List: ["%95 daha az bant genişliği", "Merkezi genel merkez raporlama", "Yerel gizlilik + bulut kolaylığı"]
     },
+    leadership: {
+      kicker: "05 / LİDERLİK",
+      title: "Bilgisayarlı Görü Araştırmaları ve Gerçek Saha Mühendisliği",
+      role: "KURUCU VE CEO",
+      name: "Muaz Mearri",
+      headline: "Bilgisayarlı Görü Doktora Araştırmacısı · İstanbul Teknik Üniversitesi (İTÜ)",
+      bio1:
+        "Muaz Mearri, Shaheen Vision'ın Kurucusu ve CEO'su olup İstanbul Teknik Üniversitesi (İTÜ) Bilgisayar Mühendisliği bölümünde doktora araştırmacısıdır. İTÜ Bilgi ve Haberleşme Mühendisliği yüksek lisansına ve Yıldız Teknik Üniversitesi Mekatronik Mühendisliği lisans derecesine (3.54/4.0 GNO, bölüm 2.'si, Yüksek Onur) sahiptir.",
+      bio2:
+        "Temel modeller, segmentasyon ve gerçek zamanlı nesne takibi alanlarındaki hakemli IEEE yayınlarını; NVIDIA Jetson uç yapay zeka, robotik ve otonom İHA sistemlerindeki saha tecrübesiyle birleştirerek Shaheen Vision'ın yüksek doğruluklu kurumsal video analitiği vizyonuna liderlik etmektedir.",
+      cred1: "Bilgisayar Bilimleri Doktora · İTÜ",
+      cred2: "3 IEEE Yayını",
+      cred3: "Uç YZ & NVIDIA Jetson",
+      cred4: "İstanbul, Türkiye",
+      btnEmail: "CEO'ya E-posta",
+      btnLinkedin: "LinkedIn",
+      btnPortfolio: "Akademik Portföy"
+    },
     pilot: {
-      kicker: "05 / RİSKSİZ 7 GÜNLÜK PİLOT",
+      kicker: "06 / RİSKSİZ 7 GÜNLÜK PİLOT",
       title: "Shaheen Vision'ı Kendi Kameralarınızda Canlı Test Edin",
       subtitle:
         "Genel sunumlarla yetinmeyin. Mevcut 2–4 kameranızı 7 gün ücretsiz bağlayın ve karar vermeden önce gerçek performans raporunu görün.",
