@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="sv-cyan" x1="6" y1="8" x2="58" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="55%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="sv-gold" x1="16" y1="14" x2="52" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <radialGradient id="sv-glow" cx="32" cy="32" r="26" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#050810" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- Outer hexagonal HUD frame -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#070d18" stroke="url(#sv-cyan)" stroke-opacity="0.35" stroke-width="1.5"/>
+  <circle cx="32" cy="32" r="24" fill="url(#sv-glow)"/>
+  <!-- HUD reticle corner ticks -->
+  <path d="M12 18V12H18M46 12H52V18M52 46V52H46M18 52H12V46" stroke="#22d3ee" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Stylized geometric Shaheen (falcon) wing + head crest -->
+  <path d="M14 29C19 20 28 15 39 16C45 16.5 49 19 52 23C46 22.5 41 23.5 36.5 26C42 26.5 46.5 29 50 33C44 33 38.5 34.5 34 38C27 43 19 42 14 35C18.5 36 22.5 34.5 25 31.5C21 31.5 17 31 14 29Z" fill="url(#sv-cyan)"/>
+  <!-- Falcon beak / gold accent wing slash -->
+  <path d="M39 16C45 16.5 50 19.5 53 24.5C48.5 23.2 44.5 23.5 40.5 25.2C42.5 21.8 41.5 18.2 39 16Z" fill="url(#sv-gold)"/>
+  <!-- Optical AI lens aperture eye -->
+  <circle cx="32.5" cy="28.5" r="5.4" fill="#050810" stroke="#fbbf24" stroke-width="1.8"/>
+  <circle cx="32.5" cy="28.5" r="2.3" fill="#22d3ee"/>
+  <circle cx="33.8" cy="27.2" r="0.9" fill="#ffffff"/>
+</svg>
