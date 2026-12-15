@@ -192,6 +192,7 @@ window.I18N = {
     "eye.m10": "Gerber files · ready",
     "eye.m11": "Encoder · 0.1° accuracy",
     "eye.m12": "AI model · 98% accuracy",
+    "theme.toggle": "Night mode",
     "ft.tag": "AI video intelligence for real-world operations.",
     "ft.rights": "© 2026 Shaheen Vision. Istanbul, Türkiye."
   },
@@ -387,6 +388,7 @@ window.I18N = {
     "eye.m10": "ملفات Gerber · جاهزة",
     "eye.m11": "المُرمّز · دقة 0.1°",
     "eye.m12": "نموذج الذكاء · دقة 98%",
+    "theme.toggle": "الوضع الليلي",
     "ft.tag": "ذكاء الفيديو للعمليات على أرض الواقع.",
     "ft.rights": "© 2026 شاهين فيجن. إسطنبول، تركيا."
   },
@@ -582,6 +584,7 @@ window.I18N = {
     "eye.m10": "Gerber dosyaları · hazır",
     "eye.m11": "Enkoder · 0.1° hassasiyet",
     "eye.m12": "Yapay zekâ modeli · %98 doğruluk",
+    "theme.toggle": "Gece modu",
     "ft.tag": "Sahadaki operasyonlar için yapay zekâ destekli video zekâsı.",
     "ft.rights": "© 2026 Shaheen Vision. İstanbul, Türkiye."
   }

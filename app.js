@@ -376,5 +376,21 @@
   if (orbit) orbit.start();
   window.orbitRefresh = () => orbit && orbit.refresh();
 
+  /* ---------- night mode: the button flips it and remembers; without a saved choice it follows the device ---------- */
+  const themeBtn = document.getElementById("themeBtn");
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  function setTheme(dark, save) {
+    if (dark) document.documentElement.dataset.theme = "dark"; else delete document.documentElement.dataset.theme;
+    if (themeBtn) themeBtn.setAttribute("aria-pressed", String(dark));
+    if (themeMeta) themeMeta.content = dark ? "#03100c" : "#022c22";
+    if (save) try { localStorage.setItem("sv_theme", dark ? "dark" : "light"); } catch { /* private mode */ }
+  }
+  setTheme(document.documentElement.dataset.theme === "dark", false);
+  if (themeBtn) themeBtn.addEventListener("click", () => setTheme(document.documentElement.dataset.theme !== "dark", true));
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
+    let saved = null; try { saved = localStorage.getItem("sv_theme"); } catch { /* ignore */ }
+    if (!saved) setTheme(e.matches, false);
+  });
+
   applyLang(lang);
 })();
