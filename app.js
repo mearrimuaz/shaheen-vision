@@ -281,7 +281,7 @@
     if (!h1) return null;
     h1.removeAttribute("data-i18n-html"); // the rotator owns this heading now
     h1.classList.add("rot");
-    h1.innerHTML = '<span class="rot-a" aria-hidden="true"></span> <em class="rot-b" aria-hidden="true"></em><i class="caret" aria-hidden="true"></i>';
+    h1.innerHTML = '<span class="rot-a" aria-hidden="true"></span><em class="rot-b" aria-hidden="true"></em><i class="caret" aria-hidden="true"></i>';
     const A = h1.querySelector(".rot-a"), B = h1.querySelector(".rot-b");
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let i = 0, timer, run = 0;
@@ -292,7 +292,7 @@
       h1.style.minHeight = "";
       const keep = [A.textContent, B.textContent];
       let max = 0;
-      pairs().forEach(([a, b]) => { A.textContent = a; B.textContent = b; max = Math.max(max, h1.offsetHeight); });
+      pairs().forEach(([a, b]) => { A.textContent = a; B.textContent = ` ${b}`; max = Math.max(max, h1.offsetHeight); });
       [A.textContent, B.textContent] = keep;
       h1.style.minHeight = `${max}px`;
     }
@@ -301,15 +301,19 @@
         for (;;) {
           const list = pairs(), [a, b] = list[i % list.length];
           h1.setAttribute("aria-label", `${a} ${b}`);
-          A.classList.remove("in"); void A.offsetWidth; A.textContent = a; A.classList.add("in");
-          if (still) { B.textContent = b; await wait(4500, id); }
+          // typed like a keyboard: white part, then gold part (the space belongs to the gold part so the
+          // caret, always last, sits right after the last typed letter); then erased like backspace
+          const ca = Array.from(a), cb = Array.from(` ${b}`);
+          if (still) { A.textContent = a; B.textContent = cb.join(""); await wait(4500, id); }
           else {
-            const chars = Array.from(b);
-            B.textContent = "";
-            await wait(350, id);
-            for (let c = 1; c <= chars.length; c++) { B.textContent = chars.slice(0, c).join(""); await wait(45, id); }
-            await wait(2600, id);
-            for (let c = chars.length - 1; c >= 0; c--) { B.textContent = chars.slice(0, c).join(""); await wait(18, id); }
+            const key = () => 45 + Math.random() * 65; // uneven, human typing rhythm
+            A.textContent = ""; B.textContent = "";
+            await wait(400, id);
+            for (let c = 1; c <= ca.length; c++) { A.textContent = ca.slice(0, c).join(""); await wait(key(), id); }
+            for (let c = 1; c <= cb.length; c++) { B.textContent = cb.slice(0, c).join(""); await wait(key(), id); }
+            await wait(2800, id);
+            for (let c = cb.length - 1; c >= 0; c--) { B.textContent = cb.slice(0, c).join(""); await wait(22, id); }
+            for (let c = ca.length - 1; c >= 0; c--) { A.textContent = ca.slice(0, c).join(""); await wait(22, id); }
           }
           i++;
         }
