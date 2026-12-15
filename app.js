@@ -8,6 +8,8 @@
   let lang = LANGS.includes(saved) ? saved : LANGS.includes(fromBrowser) ? fromBrowser : "en";
   let industry = "retail";
   const t = (k) => (T[lang] && T[lang][k]) ?? T.en[k] ?? "";
+  const WHATSAPP = "905352513616"; // Shaheen Vision WhatsApp number (international format, digits only)
+  const waLink = () => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t("bot.waHello"))}`;
 
   /* ---------- line drawings for each industry (original, simple shapes) ---------- */
   const SCENES = {
@@ -55,6 +57,10 @@
       el.innerHTML = t(el.dataset.i18nHtml);
     });
     document.querySelectorAll("[data-i18n-ph]").forEach((el) => { el.placeholder = t(el.dataset.i18nPh); });
+    document.querySelectorAll("[data-i18n-aria]").forEach((el) => { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
+    // WhatsApp links open with a ready greeting in the visitor's language
+    document.querySelectorAll("[data-wa]").forEach((a) => { a.href = waLink(); });
+    if (window.botReset) window.botReset();
     document.querySelectorAll(".langs button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
     showIndustry(industry, false);
   }
@@ -160,6 +166,95 @@
     window.location.href = `mailto:muazmearri1@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
   });
   form.addEventListener("input", (e) => e.target.classList.remove("bad"));
+
+  /* ---------- help chat: guided answers (no AI), WhatsApp hand-off ---------- */
+  const bot = {
+    btn: document.getElementById("botBtn"), panel: document.getElementById("botPanel"), log: document.getElementById("botLog"),
+    form: document.getElementById("botForm"), text: document.getElementById("botText"), teaser: document.getElementById("botTeaser"),
+  };
+  const TOPICS = ["what", "cams", "pilot", "price", "privacy", "ind", "alerts", "human"];
+  const WA_ICON = document.querySelector(".wa-ico").outerHTML;
+  let botTimer;
+
+  function add(html, who) {
+    const m = document.createElement("div");
+    m.className = `msg ${who === "me" ? "me" : "bot-m"}`;
+    m.innerHTML = html;
+    bot.log.appendChild(m);
+    bot.log.scrollTop = bot.log.scrollHeight;
+    return m;
+  }
+  function quickReplies() {
+    const q = document.createElement("div");
+    q.className = "quick";
+    TOPICS.forEach((k) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = t(`bot.t.${k}.q`);
+      b.addEventListener("click", () => ask(t(`bot.t.${k}.q`), k));
+      q.appendChild(b);
+    });
+    bot.log.appendChild(q);
+    bot.log.scrollTop = bot.log.scrollHeight;
+  }
+  function answer(topic) {
+    let html = escapeHtml(topic ? t(`bot.t.${topic}.a`) : t("bot.fallback"));
+    if (!topic || ["human", "price"].includes(topic)) html += `<br><a class="act wa" href="${waLink()}" target="_blank" rel="noopener noreferrer">${WA_ICON}${escapeHtml(t("bot.wa"))}</a>`;
+    if (["pilot", "price", "what"].includes(topic)) html += `<br><a class="act go" href="#contact" data-close>${escapeHtml(t("bot.form"))} →</a>`;
+    add(html, "bot");
+    quickReplies();
+  }
+  function ask(question, topic) {
+    bot.log.querySelectorAll(".quick").forEach((q) => q.remove());
+    add(escapeHtml(question), "me");
+    const typing = document.createElement("div");
+    typing.className = "typing";
+    typing.innerHTML = "<span></span><span></span><span></span>";
+    bot.log.appendChild(typing);
+    bot.log.scrollTop = bot.log.scrollHeight;
+    clearTimeout(botTimer);
+    botTimer = setTimeout(() => { typing.remove(); answer(topic === undefined ? match(question) : topic); }, 650);
+  }
+  // free text → the topic whose keywords appear most (current language + English)
+  function match(q) {
+    const s = q.toLowerCase();
+    let best = null, score = 0;
+    TOPICS.forEach((k) => {
+      const words = `${t(`bot.kw.${k}`)},${T.en[`bot.kw.${k}`]}`.split(",").map((w) => w.trim().toLowerCase()).filter(Boolean);
+      const n = words.filter((w) => s.includes(w)).length;
+      if (n > score) { score = n; best = k; }
+    });
+    return best;
+  }
+  window.botReset = () => {
+    clearTimeout(botTimer);
+    bot.log.innerHTML = "";
+    add(escapeHtml(t("bot.hello")), "bot");
+    quickReplies();
+  };
+  function openBot(open) {
+    bot.panel.hidden = !open;
+    bot.btn.setAttribute("aria-expanded", String(open));
+    bot.btn.setAttribute("aria-label", t(open ? "bot.close" : "bot.open"));
+    bot.teaser.hidden = true;
+    if (open) { sessionStorage.setItem("sv_teased", "1"); setTimeout(() => bot.text.focus({ preventScroll: true }), 50); }
+  }
+  bot.btn.addEventListener("click", () => openBot(bot.panel.hidden));
+  document.getElementById("botClose").addEventListener("click", () => openBot(false));
+  document.getElementById("botRestart").addEventListener("click", () => window.botReset());
+  document.getElementById("botTeaserOpen").addEventListener("click", () => openBot(true));
+  document.getElementById("botTeaserX").addEventListener("click", () => { bot.teaser.hidden = true; sessionStorage.setItem("sv_teased", "1"); });
+  bot.form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const q = bot.text.value.trim();
+    if (!q) return;
+    bot.text.value = "";
+    ask(q);
+  });
+  bot.log.addEventListener("click", (e) => { if (e.target.closest("[data-close]")) openBot(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !bot.panel.hidden) openBot(false); });
+  // greeting bubble once per visit, a few seconds after arriving
+  if (!sessionStorage.getItem("sv_teased")) setTimeout(() => { if (bot.panel.hidden) bot.teaser.hidden = false; }, 3000);
 
   applyLang(lang);
 })();

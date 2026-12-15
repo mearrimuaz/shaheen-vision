@@ -7,6 +7,8 @@ Website for **Shaheen Vision**, an AI video analytics platform that turns existi
 - **Trilingual**: English, Arabic (full right-to-left layout) and Turkish, remembered per visitor.
 - **Projects & research**: vehicle tracking, medical imaging, robot vision, drones, face mesh, traffic, defect inspection, agriculture (filterable).
 - **Interactive industry explorer**: retail, factories, logistics, kitchens and farms.
+- **Help chat assistant**: guided answers in EN/AR/TR with keyword matching and a one-tap WhatsApp hand-off.
+- **WhatsApp contact**: +90 535 251 36 16 (number set once in app.js, `WHATSAPP`).
 - **Working contact form**: opens the visitor's email app with the request filled in.
 - **Zero build step**: plain HTML, CSS and JavaScript, hosted on GitHub Pages.
 
