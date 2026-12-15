@@ -377,3 +377,136 @@ html[dir="rtl"] .bot-input button { transform: scaleX(-1); }
 }
 
 .brand img, .bot-teaser-body img { background: #13161b; box-shadow: 0 0 0 1.5px rgba(217, 119, 6, .55); }
+
+/* =====================================================================
+   Tactical layer — same emerald + gold palette, military / defence-tech look:
+   squared display font, mono readouts, cut corners, corner brackets,
+   map grid + contour lines, numbered briefing labels, hazard stripes.
+   ===================================================================== */
+:root {
+  --display: "Chakra Petch", "Plus Jakarta Sans", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --radius: 4px;
+  --cut: 12px;
+  --brk: #d97706;
+}
+html[lang="ar"] { --mono: "Cairo", "Segoe UI", sans-serif; }
+h1, h2, h3 { font-weight: 700; letter-spacing: -0.01em; }
+h1 { line-height: 1.04; }
+html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3 { font-weight: 800; }
+.brand-name { font-family: "Chakra Petch", sans-serif; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; }
+html[lang="ar"] .brand-name { font-family: "Chakra Petch", sans-serif; }
+
+/* briefing labels: 01 // WHY IT MATTERS */
+body { counter-reset: sec; }
+.eyebrow, .kicker { font-family: var(--mono); font-weight: 600; font-size: 12.5px; letter-spacing: .16em; }
+.kicker { counter-increment: sec; }
+.kicker::before { content: counter(sec, decimal-leading-zero) " //"; width: auto; height: auto; background: none; color: var(--copper); letter-spacing: .06em; }
+.ink .kicker::before { color: #6ee7b7; }
+.eyebrow::before { content: "▸"; width: auto; height: auto; background: none; }
+html[dir="rtl"] .eyebrow::before { content: "◂"; }
+html[lang="ar"] .eyebrow, html[lang="ar"] .kicker { font-size: 14px; letter-spacing: 0; }
+
+/* navigation in field-manual caps */
+.nav a, .links a { font-family: var(--mono); font-size: 12.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+html[lang="ar"] .nav a, html[lang="ar"] .links a { font-family: var(--body); font-size: 15px; letter-spacing: 0; }
+
+/* buttons: squared with cut corners */
+.btn { border-radius: 2px; font-family: var(--mono); font-weight: 700; font-size: 13.5px; letter-spacing: .1em; text-transform: uppercase; }
+.btn:not(.btn-line) { clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut)); }
+html[lang="ar"] .btn { font-family: var(--body); font-size: 15px; letter-spacing: 0; }
+.btn-wa { clip-path: none !important; border-radius: 2px; }
+
+/* corner brackets on panels and cards */
+.pj, .form, .panel, .fd-photo {
+  border-radius: var(--radius);
+  background-image:
+    linear-gradient(var(--brk), var(--brk)), linear-gradient(var(--brk), var(--brk)),
+    linear-gradient(var(--brk), var(--brk)), linear-gradient(var(--brk), var(--brk)),
+    linear-gradient(var(--brk), var(--brk)), linear-gradient(var(--brk), var(--brk)),
+    linear-gradient(var(--brk), var(--brk)), linear-gradient(var(--brk), var(--brk));
+  background-size: 16px 2px, 2px 16px, 16px 2px, 2px 16px, 16px 2px, 2px 16px, 16px 2px, 2px 16px;
+  background-position: 0 0, 0 0, 100% 0, 100% 0, 0 100%, 0 100%, 100% 100%, 100% 100%;
+  background-repeat: no-repeat;
+  background-color: var(--paper);
+}
+.pj-art, .panel-art { border-radius: 2px; }
+.panel-art::after, .pj-art::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(236, 253, 245, .045) 0 1px, transparent 1px 4px); }
+.pj-art { position: relative; }
+.pj-tag, .day { font-family: var(--mono); }
+.pj-tech li, .chips li { font-family: var(--mono); border-radius: 2px; font-size: 11px; letter-spacing: .04em; }
+html[lang="ar"] .chips li { font-family: var(--body); font-size: 13px; }
+
+/* tabs and filters: squared toggles */
+.tabs button, .pj-filters button { border-radius: 2px; font-family: var(--mono); font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; }
+html[lang="ar"] .tabs button, html[lang="ar"] .pj-filters button { font-family: var(--body); font-size: 15px; letter-spacing: 0; }
+
+/* stats as instrument readouts */
+.stats dt { font-family: "Chakra Petch", sans-serif; font-weight: 700; }
+.stats dd { font-family: var(--mono); font-size: 12px; letter-spacing: .05em; text-transform: uppercase; }
+html[lang="ar"] .stats dd { font-family: var(--body); font-size: 14px; letter-spacing: 0; }
+
+/* pilot timeline: diamond waypoints */
+.days li::before { border-radius: 0; transform: rotate(45deg) scale(.8); }
+
+/* form fields squared */
+.form input, .form select, .form textarea { border-radius: 2px; }
+.faq summary { font-family: var(--display); font-weight: 600; }
+
+/* map grid on light sections */
+.sect-paper { background-image: linear-gradient(rgba(2, 44, 34, .035) 1px, transparent 1px), linear-gradient(90deg, rgba(2, 44, 34, .035) 1px, transparent 1px); background-size: 48px 48px; }
+
+/* hero: tactical grid + topographic contours */
+.hero { position: relative; }
+.hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+  background:
+    linear-gradient(rgba(167, 243, 208, .07) 1px, transparent 1px) 0 0 / 56px 56px,
+    linear-gradient(90deg, rgba(167, 243, 208, .07) 1px, transparent 1px) 0 0 / 56px 56px,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400' viewBox='0 0 600 400'%3E%3Cg fill='none' stroke='%23fbbf24' stroke-opacity='.22' stroke-width='1'%3E%3Cpath d='M-20 300 C80 250 140 330 240 280 S420 200 520 250 S640 300 640 300'/%3E%3Cpath d='M-20 330 C90 280 150 360 250 312 S430 236 530 282 S640 330 640 330'/%3E%3Cpath d='M-20 360 C100 312 160 390 262 344 S440 272 540 314 S640 360 640 360'/%3E%3Cpath d='M60 60 C120 20 220 40 240 100 S180 190 110 170 S20 110 60 60Z'/%3E%3Cpath d='M86 78 C130 50 200 64 214 106 S170 166 118 152 S56 112 86 78Z'/%3E%3Cpath d='M112 96 C140 80 182 88 190 112 S162 146 128 138 S94 114 112 96Z'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 600px 400px;
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, rgba(0,0,0,.35) 60%, #000 100%); mask-image: linear-gradient(90deg, #000 0%, rgba(0,0,0,.35) 60%, #000 100%); }
+.hero > .wrap { position: relative; }
+.hero .stats { border-top-style: dashed; }
+
+/* targeting frame + HUD readouts around the hero lens */
+.hud { position: absolute; inset: 6%; pointer-events: none; }
+.hud i { position: absolute; width: 34px; height: 34px; border-color: #fbbf24; border-style: solid; border-width: 0; opacity: .85; }
+.hud i:nth-child(1) { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; }
+.hud i:nth-child(2) { top: 0; right: 0; border-top-width: 2px; border-right-width: 2px; }
+.hud i:nth-child(3) { bottom: 0; left: 0; border-bottom-width: 2px; border-left-width: 2px; }
+.hud i:nth-child(4) { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; }
+.hud span { position: absolute; font: 600 10.5px/1 var(--mono); font-family: "JetBrains Mono", monospace; letter-spacing: .12em; color: #a7f3d0; direction: ltr; white-space: nowrap; }
+.hud .tl { top: -20px; left: 0; }
+.hud .tr { top: -20px; right: 0; color: #fbbf24; }
+.hud .bl { bottom: -20px; left: 0; }
+.hud .br { bottom: -20px; right: 0; }
+.hud .rec::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #ef4444; margin-right: 6px; animation: blink 1.2s steps(2, start) infinite; }
+@keyframes blink { to { visibility: hidden; } }
+.ping { border-radius: 2px; font-family: "JetBrains Mono", monospace; font-size: 11.5px; letter-spacing: .04em; }
+html[lang="ar"] .ping { font-family: var(--body); font-size: 13px; letter-spacing: 0; }
+.ping b { border-radius: 0; transform: rotate(45deg); width: 7px; height: 7px; }
+
+/* hazard stripes */
+.ink, .foot { position: relative; }
+.ink::before, .foot::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 6px;
+  background: repeating-linear-gradient(-45deg, #fbbf24 0 10px, #022c22 10px 20px); opacity: .9; }
+.foot::before { height: 4px; opacity: .7; }
+
+/* chat panel squared to match */
+.bot-panel { border-radius: 6px; }
+.bot-teaser { border-radius: 6px; }
+.quick button { border-radius: 2px; font-family: var(--mono); font-size: 12px; }
+html[lang="ar"] .quick button { font-family: var(--body); font-size: 12.5px; }
+.bot-input input { border-radius: 2px; }
+.bot-input button { border-radius: 2px; }
+
+@media (max-width: 560px) {
+  .hud span { font-size: 9px; letter-spacing: .06em; }
+  .hud .tl, .hud .tr { top: -16px; } .hud .bl, .hud .br { bottom: -16px; }
+}
+@media (prefers-reduced-motion: reduce) { .hud .rec::before { animation: none; } }
+
+.brand-name { direction: ltr; unicode-bidi: isolate; }
+.brand-name span { margin-inline-start: 0; margin-left: .32em; }
+.langs { border-radius: 3px; } .langs button { border-radius: 2px; }
+
