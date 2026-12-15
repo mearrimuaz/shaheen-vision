@@ -1,688 +1,294 @@
-window.SHAHEEN_I18N = {
+// All site text in English, Arabic and Turkish. Keys are used by data-i18n attributes in index.html.
+// Values containing <em> are applied as HTML (data-i18n-html).
+window.I18N = {
   en: {
-    dir: "ltr",
-    lang: "en",
-    brandName: "Shaheen Vision",
-    brandTag: "AI VIDEO INTELLIGENCE",
-    nav: {
-      platform: "Platform",
-      solutions: "Solutions",
-      command: "Command Center",
-      deployment: "Deployment",
-      leadership: "Leadership",
-      pilot: "7-Day Pilot",
-      bookDemo: "Book a Demo"
-    },
-    hero: {
-      badge: "Works with Any Existing CCTV, NVR, DVR or RTSP Stream",
-      titleStart: "Turn Every Camera Into",
-      titleAccent: "Real-Time Intelligence",
-      subtitle:
-        "Shaheen Vision upgrades your existing security cameras into an autonomous AI analytics network—detecting safety risks, operational bottlenecks, and security threats in milliseconds with zero new hardware.",
-      ctaPrimary: "Start Free 7-Day Pilot",
-      ctaSecondary: "Explore AI Modules",
-      stat1Val: "99.4%",
-      stat1Lbl: "Detection Precision",
-      stat2Val: "<45ms",
-      stat2Lbl: "Edge Inference",
-      stat3Val: "0",
-      stat3Lbl: "New Cameras Needed",
-      stat4Val: "24/7",
-      stat4Lbl: "Autonomous Alerts",
-      hudTitle: "LIVE AI ENGINE — SHAHEEN CORE v4.2",
-      hudStatus: "ONLINE • 30 FPS",
-      modeGuard: "Guard",
-      modeSafety: "Safety PPE",
-      modeRetail: "Retail",
-      modeAuto: "Auto ANPR",
-      hudAlertsTitle: "Live Event Stream"
-    },
-    how: {
-      kicker: "01 / ZERO HARDWARE REPLACEMENT",
-      title: "Live in Under 30 Minutes on Your Existing Cameras",
-      subtitle:
-        "No rip-and-replace. Connect your current RTSP, ONVIF, NVR, or DVR feeds and unlock enterprise computer vision immediately.",
-      s1Num: "STEP 01",
-      s1Title: "Connect Existing Feeds",
-      s1Desc:
-        "Plug into any IP camera, NVR, DVR, or VMS via standard RTSP/ONVIF protocols—no proprietary cameras required.",
-      s2Num: "STEP 02",
-      s2Title: "Shaheen AI Analyzes Live",
-      s2Desc:
-        "Specialized deep-learning vision models run at the edge or cloud to detect objects, PPE, queues, plates, and anomalies in real time.",
-      s3Num: "STEP 03",
-      s3Title: "Instant Alerts & Analytics",
-      s3Desc:
-        "Trigger instant WhatsApp, Telegram, email, or webhook alerts with video evidence, plus automated daily KPI reports."
-    },
-    solutions: {
-      kicker: "02 / AI PRODUCT SUITE",
-      title: "8 Specialist AI Modules. One Unified Platform.",
-      subtitle:
-        "Deploy only the intelligence modules your operation needs today, and scale effortlessly across every branch and camera.",
-      filterAll: "All Modules",
-      filterSecurity: "Security & Access",
-      filterOperations: "Operations & Industry",
-      filterCommercial: "Retail & Hospitality",
-      cards: [
-        {
-          id: "guard",
-          cat: "security",
-          badge: "SECURITY",
-          name: "Shaheen Guard",
-          desc: "24/7 perimeter defense with virtual tripwires, intrusion detection, loitering alerts, and early fire/smoke recognition.",
-          tags: ["Intrusion", "Loitering", "Fire & Smoke"]
-        },
-        {
-          id: "safety",
-          cat: "operations",
-          badge: "HSE & SAFETY",
-          name: "Shaheen Safety",
-          desc: "Automated PPE compliance (helmets, vests, gloves), forklift-pedestrian proximity alerts, and danger-zone monitoring.",
-          tags: ["PPE Check", "Danger Zones", "Forklift Safety"]
-        },
-        {
-          id: "retail",
-          cat: "commercial",
-          badge: "RETAIL & MALLS",
-          name: "Shaheen Retail",
-          desc: "Accurate footfall counting, dwell-time heatmaps, checkout queue length alerts, and store conversion analytics.",
-          tags: ["Footfall", "Heatmaps", "Queue Alerts"]
-        },
-        {
-          id: "auto",
-          cat: "security",
-          badge: "TRAFFIC & AUTO",
-          name: "Shaheen Auto",
-          desc: "High-speed ANPR license plate recognition, smart parking occupancy, vehicle classification, and service-bay turnaround tracking.",
-          tags: ["ANPR Plates", "Parking AI", "Service Bays"]
-        },
-        {
-          id: "kitchen",
-          cat: "commercial",
-          badge: "FOOD & QSR",
-          name: "Shaheen Kitchen",
-          desc: "Monitor hygiene standards, hairnet & glove compliance, order preparation consistency, and drive-thru wait times.",
-          tags: ["Hygiene AI", "Prep Speed", "SOP Audit"]
-        },
-        {
-          id: "inspect",
-          cat: "operations",
-          badge: "MANUFACTURING",
-          name: "Shaheen Inspect",
-          desc: "High-precision visual quality assurance, conveyor object counting, surface defect detection, and line downtime tracking.",
-          tags: ["Defect QA", "Line Counting", "OEE Metrics"]
-        },
-        {
-          id: "face",
-          cat: "security",
-          badge: "IDENTITY & RE-ID",
-          name: "Shaheen ReID",
-          desc: "Cross-camera Person Re-Identification (ReID), VIP arrival notifications, and privacy-preserving access verification.",
-          tags: ["Multi-Cam ReID", "VIP Alerts", "Privacy Blur"]
-        },
-        {
-          id: "agro",
-          cat: "operations",
-          badge: "AGRI-TECH",
-          name: "Shaheen Agro",
-          desc: "Early-warning computer vision for poultry and livestock farms—automated counting, flock distribution, and heat-stress flags.",
-          tags: ["Livestock Count", "Heat Stress", "Early Warning"]
-        }
-      ]
-    },
-    command: {
-      kicker: "03 / UNIFIED COMMAND CENTER",
-      title: "Every Branch. Thousands of Cameras. One Live View.",
-      subtitle:
-        "Replace manual CCTV wall monitoring with an intelligent multi-site command center that surfaces only what matters.",
-      f1Title: "Multi-Branch Geo Map",
-      f1Desc: "Monitor factories, stores, warehouses, and campuses across cities from a single unified interface.",
-      f2Title: "WhatsApp & API Instant Alerts",
-      f2Desc: "Receive annotated snapshot clips and severity scores directly on WhatsApp, Slack, or your ERP/VMS.",
-      f3Title: "Zero-Storage Privacy Mode",
-      f3Desc: "Automatic face & plate anonymization options with full KVKK & GDPR compliance out of the box.",
-      f4Title: "Executive KPI Dashboards",
-      f4Desc: "Exportable shift reports, compliance scores, peak-hour charts, and ROI tracking per camera.",
-      metricCameras: "Active Streams",
-      metricEvents: "Events Today",
-      metricSaved: "Avg. Response",
-      metricCompliance: "PPE Compliance"
-    },
-    deployment: {
-      kicker: "04 / FLEXIBLE ARCHITECTURE",
-      title: "Deploy Where Your Security Policy Demands",
-      subtitle:
-        "Whether your video feeds must stay strictly inside an air-gapped local network or scale globally in the cloud, Shaheen Vision adapts to you.",
-      d1Badge: "MOST SECURE",
-      d1Title: "On-Premise Edge",
-      d1Desc:
-        "Runs locally on your NVIDIA GPU server or edge appliance. Zero video leaves your LAN—ideal for factories, banks, and defense.",
-      d1List: ["100% local data residency", "Ultra-low <45ms latency", "Works even without internet"],
-      d2Badge: "FASTEST SCALE",
-      d2Title: "Private Cloud",
-      d2Desc:
-        "Zero local server maintenance. Stream securely over encrypted tunnels to dedicated cloud GPUs with instant multi-branch onboarding.",
-      d2List: ["Zero hardware capex", "Instant multi-site rollout", "Auto-scaling GPU inference"],
-      d3Badge: "BEST OF BOTH",
-      d3Title: "Hybrid Enterprise",
-      d3Desc:
-        "Process raw video on local edge nodes and sync only lightweight metadata, alerts, and analytics to your central cloud dashboard.",
-      d3List: ["95% less bandwidth usage", "Centralized HQ analytics", "Local privacy + cloud convenience"]
-    },
-    leadership: {
-      kicker: "05 / LEADERSHIP",
-      title: "Led by Computer Vision Research & Real-World Engineering",
-      role: "FOUNDER & CEO",
-      name: "Muaz Mearri",
-      headline: "Computer Vision Ph.D. Researcher · Istanbul Technical University (ITU)",
-      bio1:
-        "Muaz Mearri is the Founder and CEO of Shaheen Vision and a Ph.D. researcher in Computer Science at Istanbul Technical University (ITU). He holds an M.Sc. in Information and Communication Engineering from ITU and a B.Sc. in Mechatronics Engineering from Yildiz Technical University (GPA 3.54/4.0, ranked 2nd of 120, High Honour).",
-      bio2:
-        "Bridging cutting-edge deep learning research—including peer-reviewed IEEE publications in foundation models, segmentation, and real-time object tracking—with hands-on NVIDIA Jetson edge AI, robotics, and autonomous drone systems, he leads Shaheen Vision's mission to make enterprise video intelligence accurate, private, and effortlessly deployable.",
-      cred1: "Ph.D. Computer Science · ITU",
-      cred2: "3 IEEE Publications",
-      cred3: "Edge AI & NVIDIA Jetson",
-      cred4: "Istanbul, Turkey",
-      btnEmail: "Email CEO",
-      btnLinkedin: "LinkedIn",
-      btnPortfolio: "Research Portfolio"
-    },
-    pilot: {
-      kicker: "06 / RISK-FREE 7-DAY PILOT",
-      title: "Test Shaheen Vision Live on Your Own Cameras",
-      subtitle:
-        "Don't rely on generic slides. Connect 2–4 of your real cameras for 7 days free and receive a full operational value report before committing.",
-      b1: "Zero hardware installation required",
-      b2: "Live WhatsApp & dashboard alerts in 24 hours",
-      b3: "Custom AI model calibration for your site",
-      b4: "Full ROI & accuracy report after 7 days",
-      formTitle: "Book Your Live Demo & Free Pilot",
-      nameLbl: "Full Name",
-      namePh: "e.g. Muaz Mearri",
-      companyLbl: "Company / Organization",
-      companyPh: "e.g. Horizon Logistics",
-      emailLbl: "Work Email",
-      emailPh: "name@company.com",
-      camsLbl: "Number of Cameras",
-      camsOpt1: "1 – 15 Cameras",
-      camsOpt2: "16 – 50 Cameras",
-      camsOpt3: "51 – 250 Cameras",
-      camsOpt4: "250+ Enterprise Cameras",
-      moduleLbl: "Primary Solution Interest",
-      notesLbl: "Site Details or Use Case",
-      notesPh: "Tell us what you want to detect (e.g. PPE helmets, retail queues, perimeter intrusion)...",
-      submitBtn: "Request Free 7-Day Pilot",
-      successTitle: "Pilot Request Received!",
-      successDesc:
-        "Thank you! Our computer vision engineering team will reach out within 24 hours to schedule your live camera demo."
-    },
-    footer: {
-      desc:
-        "Next-generation AI video analytics platform turning existing CCTV infrastructure into real-time operational, safety, and security intelligence.",
-      colProduct: "Solutions",
-      colCompany: "Platform",
-      colRegions: "Presence & Contact",
-      regions: "Istanbul • Dubai • Riyadh • Global",
-      rights: "© 2026 Shaheen Vision. All rights reserved."
-    }
+    "meta.title": "Shaheen Vision — Computer vision for real-world operations",
+    "nav.why": "Why", "nav.industries": "Industries", "nav.capabilities": "Capabilities", "nav.pilot": "Pilot",
+    "nav.privacy": "Privacy", "nav.founder": "Founder", "nav.cta": "Request a pilot", "nav.menu": "Menu",
+
+    "hero.eyebrow": "Computer vision for real-world operations",
+    "hero.title": "Turn every camera into a <em>watchful partner.</em>",
+    "hero.sub": "Shaheen Vision reads the video your cameras already record and tells your team what matters — safety gaps, queues, intrusions, waste — in plain language, as it happens.",
+    "hero.cta1": "Request a free pilot", "hero.cta2": "See it by industry",
+    "hero.s1n": "8", "hero.s1": "focused AI capabilities",
+    "hero.s2n": "3", "hero.s2": "languages: EN · AR · TR",
+    "hero.s3n": "0", "hero.s3": "new cameras needed",
+    "eye.e1": "Helmet missing · Zone B", "eye.e2": "Queue over 6 · Till 3", "eye.e3": "Gate opened · 02:14", "eye.e4": "Plate read · 34 ABC 120",
+
+    "why.kicker": "Why it matters",
+    "why.title": "Most footage is recorded, stored — and <em>never watched.</em>",
+    "why.p1t": "Incidents are found too late", "why.p1": "Recordings are reviewed after something goes wrong, when it has already become a cost.",
+    "why.p2t": "No one can watch every screen", "why.p2": "Attention fades after minutes of monitoring, and screens multiply faster than staff.",
+    "why.p3t": "The floor gives no numbers", "why.p3": "Footfall, waiting times and rule compliance stay guesses instead of data you can act on.",
+
+    "ind.kicker": "By industry",
+    "ind.title": "Pick your site. See what <em>Shaheen notices.</em>",
+    "ind.notices": "What Shaheen notices", "ind.outcome": "The result",
+    "ind.retail": "Retail", "ind.retail.lead": "From the entrance to the till.",
+    "ind.retail.n1": "Counts visitors and maps the busiest aisles", "ind.retail.n2": "Flags long checkout queues before customers walk out", "ind.retail.n3": "Alerts on movement after closing time",
+    "ind.retail.out": "Staff placed where shoppers actually are.",
+    "ind.factory": "Factories", "ind.factory.lead": "Safety rules, checked every second.",
+    "ind.factory.n1": "Missing helmet, vest or gloves in marked zones", "ind.factory.n2": "People stepping into machine danger areas", "ind.factory.n3": "Early signs of smoke or fire",
+    "ind.factory.out": "Fewer incidents and cleaner audit records.",
+    "ind.logistics": "Logistics", "ind.logistics.lead": "Gates, docks and yards under control.",
+    "ind.logistics.n1": "Reads number plates at entry and exit", "ind.logistics.n2": "Times loading at every dock", "ind.logistics.n3": "Spots blocked emergency routes",
+    "ind.logistics.out": "Faster turnarounds and a log for every vehicle.",
+    "ind.kitchen": "Kitchens", "ind.kitchen.lead": "Hygiene standards on every shift.",
+    "ind.kitchen.n1": "Hairnet, mask and glove compliance", "ind.kitchen.n2": "Pests and spills left unattended", "ind.kitchen.n3": "Unauthorised people in prep areas",
+    "ind.kitchen.out": "Inspection-ready kitchens, every day.",
+    "ind.farm": "Farms", "ind.farm.lead": "Eyes on livestock and the perimeter.",
+    "ind.farm.n1": "Counts animals and spots unusual behaviour", "ind.farm.n2": "Watches fences and gates through the night", "ind.farm.n3": "Monitors equipment and storage areas",
+    "ind.farm.out": "Problems caught early, without extra patrols.",
+
+    "cap.kicker": "Capabilities",
+    "cap.title": "Eight focused models. <em>One quiet system.</em>",
+    "cap.sub": "Start with the one you need. Add others later on the same cameras.",
+    "cap.guard": "Intrusion, loitering and perimeter breaches, with zones you draw yourself.",
+    "cap.safety": "Protective equipment and danger zones for industrial and construction sites.",
+    "cap.retail": "Visitor counts, heatmaps, dwell time and queue length.",
+    "cap.auto": "Number-plate reading, vehicle counts and parking occupancy.",
+    "cap.kitchen": "Hygiene and dress-code compliance in food preparation.",
+    "cap.inspect": "Visual quality checks for products moving on a line.",
+    "cap.reid": "Follows one person across several cameras, with privacy controls.",
+    "cap.agro": "Livestock counts, behaviour and farm security.",
+
+    "plan.kicker": "How a pilot runs",
+    "plan.title": "Seven days, your cameras, <em>a clear answer.</em>",
+    "plan.d1": "Day 1", "plan.d1t": "Kick-off call", "plan.d1x": "We agree on goals and choose 2–4 cameras together.",
+    "plan.d2": "Day 2", "plan.d2t": "Secure connection", "plan.d2x": "A protected link to your recorder. No new hardware.",
+    "plan.d3": "Days 3–6", "plan.d3t": "Learn and tune", "plan.d3x": "Models are calibrated to your lighting, angles and rules.",
+    "plan.d4": "Day 7", "plan.d4t": "Results report", "plan.d4x": "Accuracy, events found and what it is worth for your site.",
+    "plan.note": "The pilot is free and carries no obligation.",
+
+    "priv.kicker": "Privacy & deployment",
+    "priv.title": "Your video stays <em>under your control.</em>",
+    "priv.c1": "Runs fully on your premises if you prefer", "priv.c2": "Faces can be blurred in saved clips",
+    "priv.c3": "Keep only alerts — no long-term footage", "priv.c4": "Role-based access and a full audit log",
+    "priv.o1": "On-site device", "priv.o1x": "A compact edge computer next to your recorder. Video never leaves the building.",
+    "priv.o2": "Private cloud", "priv.o2x": "A dedicated, isolated environment for multi-site teams.",
+    "priv.o3": "Hybrid", "priv.o3x": "Processing on site, dashboards and reports in the cloud.",
+
+    "fd.kicker": "Founder",
+    "fd.quote": "I started Shaheen Vision to bring research-grade computer vision to the places that need it most — simply, and privately.",
+    "fd.name": "Muaz Mearri", "fd.role": "Founder & CEO",
+    "fd.bio": "Ph.D. researcher in Computer Science at Istanbul Technical University (ITU), with an M.Sc. from ITU and a B.Sc. in Mechatronics Engineering from Yildiz Technical University (ranked 2nd of 120, High Honour). His IEEE-published work covers foundation models, segmentation and real-time object tracking, alongside hands-on edge AI on NVIDIA Jetson, robotics and drones.",
+    "fd.c1": "Ph.D. · ITU", "fd.c2": "3 IEEE publications", "fd.c3": "Edge AI · NVIDIA Jetson", "fd.c4": "Istanbul, Türkiye",
+    "fd.email": "Email", "fd.linkedin": "LinkedIn", "fd.portfolio": "Research portfolio",
+
+    "faq.kicker": "Questions",
+    "faq.title": "Good to <em>know.</em>",
+    "faq.q1": "Do I need new cameras?", "faq.a1": "No. Shaheen works with most IP cameras and recorders that provide an RTSP or ONVIF stream.",
+    "faq.q2": "Where is the video processed?", "faq.a2": "On a small device at your site, in a private cloud, or a mix of both — you choose.",
+    "faq.q3": "How are alerts delivered?", "faq.a3": "On the web dashboard, by WhatsApp or email, or through an API into your own systems.",
+    "faq.q4": "Which languages does the dashboard support?", "faq.a4": "English, Arabic and Turkish.",
+    "faq.q5": "What does the pilot cost?", "faq.a5": "Nothing. The 7-day pilot is free, with no obligation to continue.",
+
+    "ct.kicker": "Start here",
+    "ct.title": "Tell us about <em>your site.</em>",
+    "ct.sub": "We reply within one working day to plan your free pilot.",
+    "ct.name": "Full name", "ct.company": "Company", "ct.email": "Work email",
+    "ct.cams": "Number of cameras", "ct.cams1": "1–15", "ct.cams2": "16–50", "ct.cams3": "51–250", "ct.cams4": "More than 250",
+    "ct.industry": "Industry", "ct.other": "Other",
+    "ct.msg": "What would you like to solve?", "ct.msgPh": "e.g. PPE compliance in two workshops",
+    "ct.send": "Send request", "ct.hint": "Sending opens your email app with everything filled in.",
+    "ct.mailSubject": "Pilot request",
+    "ct.direct": "Or write directly",
+
+    "ft.tag": "AI video intelligence for real-world operations.",
+    "ft.rights": "© 2026 Shaheen Vision. Istanbul, Türkiye."
   },
 
   ar: {
-    dir: "rtl",
-    lang: "ar",
-    brandName: "شاهين فيجن",
-    brandTag: "ذكاء الفيديو بالذكاء الاصطناعي",
-    nav: {
-      platform: "المنصة",
-      solutions: "الحلول",
-      command: "مركز القيادة",
-      deployment: "النشر",
-      leadership: "القيادة",
-      pilot: "تجربة 7 أيام",
-      bookDemo: "احجز عرضاً مباشراً"
-    },
-    hero: {
-      badge: "يعمل مع أي كاميرات مراقبة حالية (CCTV / NVR / DVR / RTSP)",
-      titleStart: "حوّل كل كاميرا مراقبة إلى",
-      titleAccent: "ذكاء تشغيلي فوري",
-      subtitle:
-        "ترتقي منصة شاهين فيجن بكاميراتك الحالية إلى شبكة تحليل ذكية متكاملة—تكتشف المخاطر الأمنية ومخالفات السلامة واختناقات التشغيل خلال أجزاء من الثانية دون الحاجة لأي كاميرات جديدة.",
-      ctaPrimary: "ابدأ تجربة مجانية لـ 7 أيام",
-      ctaSecondary: "استكشف وحدات الذكاء الاصطناعي",
-      stat1Val: "99.4%",
-      stat1Lbl: "دقة الاكتشاف",
-      stat2Val: "<45ms",
-      stat2Lbl: "سرعة الاستجابة",
-      stat3Val: "0",
-      stat3Lbl: "كاميرات جديدة مطلوبة",
-      stat4Val: "24/7",
-      stat4Lbl: "تنبيهات تلقائية فورية",
-      hudTitle: "محرك الرؤية الحاسوبية المباشر — SHAHEEN CORE v4.2",
-      hudStatus: "متصل • 30 إطار/ث",
-      modeGuard: "الحراسة",
-      modeSafety: "السلامة PPE",
-      modeRetail: "التجزئة",
-      modeAuto: "المركبات ANPR",
-      hudAlertsTitle: "سجل التنبيهات المباشر"
-    },
-    how: {
-      kicker: "01 / بدون تغيير الأجهزة",
-      title: "جاهز للعمل خلال 30 دقيقة على كاميراتك الحالية",
-      subtitle:
-        "لا حاجة لاستبدال البنية التحتية. اربط بث كاميراتك عبر RTSP أو NVR وفعّل الرؤية الحاسوبية المتقدمة فوراً.",
-      s1Num: "الخطوة 01",
-      s1Title: "ربط الكاميرات الحالية",
-      s1Desc:
-        "اتصال مباشر مع أي كاميرا IP أو جهاز NVR/DVR عبر بروتوكولات RTSP و ONVIF القياسية دون أجهزة إضافية.",
-      s2Num: "الخطوة 02",
-      s2Title: "تحليل فوري بمحرك شاهين",
-      s2Desc:
-        "نماذج تعلم عميق متخصصة تحلل البث محلياً أو سحابياً لاكتشاف الأشخاص ومعدات السلامة والطوابير ولوحات المركبات.",
-      s3Num: "الخطوة 03",
-      s3Title: "تنبيهات وتقارير فورية",
-      s3Desc:
-        "تنبيهات لحظية عبر واتساب والبريد ولوحة التحكم مرفقة بمقاطع الفيديو، مع تقارير أداء يومية تلقائية."
-    },
-    solutions: {
-      kicker: "02 / منظومة الحلول الذكية",
-      title: "8 وحدات ذكاء اصطناعي متخصصة في منصة واحدة",
-      subtitle:
-        "فعّل الوحدات التي يحتاجها عملك اليوم وتوسّع بسلاسة عبر جميع الفروع وآلاف الكاميرات.",
-      filterAll: "جميع الوحدات",
-      filterSecurity: "الأمن والوصول",
-      filterOperations: "العمليات والصناعة",
-      filterCommercial: "التجزئة والمطاعم",
-      cards: [
-        {
-          id: "guard",
-          cat: "security",
-          badge: "الأمن والحراسة",
-          name: "شاهين غارد (Guard)",
-          desc: "حماية محيطية على مدار الساعة مع اكتشاف التسلل، التسكع المريب، والإنذار المبكر للحرائق والدخان.",
-          tags: ["كشف التسلل", "التسكع", "حريق ودخان"]
-        },
-        {
-          id: "safety",
-          cat: "operations",
-          badge: "السلامة المهنية",
-          name: "شاهين سيفتي (Safety)",
-          desc: "مراقبة الالتزام بمعدات السلامة (الخوذ والسترات)، تنبيهات اقتراب الرافعات الشوكية، وحماية مناطق الخطر.",
-          tags: ["خوذ وسترات PPE", "مناطق الخطر", "سلامة الرافعات"]
-        },
-        {
-          id: "retail",
-          cat: "commercial",
-          badge: "التجزئة والمولات",
-          name: "شاهين ريتيل (Retail)",
-          desc: "عدّ الزوار بدقة عالية، خرائط الحرارة، تنبيهات ازدحام طوابير الدفع، وتحليل معدلات التحويل.",
-          tags: ["عدّ الزوار", "خرائط الحرارة", "إدارة الطوابير"]
-        },
-        {
-          id: "auto",
-          cat: "security",
-          badge: "المركبات والمواقف",
-          name: "شاهين أوتو (Auto)",
-          desc: "قراءة لوحات السيارات (ANPR)، إدارة إشغال المواقف الذكية، تصنيف المركبات، وقياس زمن الخدمة في الورش.",
-          tags: ["قراءة اللوحات", "مواقف ذكية", "مراكز الخدمة"]
-        },
-        {
-          id: "kitchen",
-          cat: "commercial",
-          badge: "المطاعم والأغذية",
-          name: "شاهين كيتشن (Kitchen)",
-          desc: "ضمان معايير النظافة وارتداء القفازات وأغطية الرأس، ومراقبة جودة وتوقيت تحضير الطلبات.",
-          tags: ["معايير النظافة", "سرعة التحضير", "جودة التشغيل"]
-        },
-        {
-          id: "inspect",
-          cat: "operations",
-          badge: "المصانع والجودة",
-          name: "شاهين إنسبكت (Inspect)",
-          desc: "فحص بصري آلي لجودة المنتجات، عدّ القطع على خطوط الإنتاج، واكتشاف العيوب وتوقف الخطوط.",
-          tags: ["كشف العيوب", "عدّ الإنتاج", "كفاءة الخطوط"]
-        },
-        {
-          id: "face",
-          cat: "security",
-          badge: "الهوية والتتبع",
-          name: "شاهين ReID",
-          desc: "إعادة التعرف على الأشخاص عبر عدة كاميرات (ReID)، تنبيهات كبار الشخصيات، والتحقق مع حماية الخصوصية.",
-          tags: ["تتبع متعدد الكاميرات", "تنبيهات VIP", "تعتيم الخصوصية"]
-        },
-        {
-          id: "agro",
-          cat: "operations",
-          badge: "الزراعة الذكية",
-          name: "شاهين أغرو (Agro)",
-          desc: "نظام إنذار مبكر لمزارع الدواجن والمواشي يشمل العدّ التلقائي ومراقبة التوزيع والإجهاد الحراري.",
-          tags: ["عدّ الثروة الحيوانية", "الإجهاد الحراري", "إنذار مبكر"]
-        }
-      ]
-    },
-    command: {
-      kicker: "03 / مركز القيادة الموحد",
-      title: "كل الفروع. آلاف الكاميرات. لوحة تحكم واحدة.",
-      subtitle:
-        "استبدل المراقبة اليدوية المرهقة بمركز قيادة ذكي يعرض لك فقط الأحداث المهمة لحظة وقوعها.",
-      f1Title: "خريطة فروع موحدة",
-      f1Desc: "راقب المصانع والمتاجر والمستودعات عبر مختلف المدن من واجهة مركزية واحدة.",
-      f2Title: "تنبيهات واتساب و API فورية",
-      f2Desc: "استلم لقطات فيديو موضحة ومصنفة حسب الأهمية مباشرة عبر واتساب أو أنظمة شركتك.",
-      f3Title: "وضع الخصوصية الكاملة",
-      f3Desc: "تعتيم تلقائي للوجوه واللوحات مع توافق كامل مع معايير حماية البيانات GDPR و KVKK.",
-      f4Title: "تقارير ومؤشرات أداء تنفيذية",
-      f4Desc: "تقارير ورديات قابلة للتصدير، نسب الالتزام بالسلامة، ومخططات ساعات الذروة لكل كاميرا.",
-      metricCameras: "كاميرا نشطة",
-      metricEvents: "حدث اليوم",
-      metricSaved: "متوسط الاستجابة",
-      metricCompliance: "التزام السلامة"
-    },
-    deployment: {
-      kicker: "04 / مرونة كاملة في النشر",
-      title: "انشر المنصة بالطريقة التي تناسب سياسة أمن بياناتك",
-      subtitle:
-        "سواء كنت تشترط بقاء الفيديو داخل شبكتك المحلية بالكامل أو ترغب بالتوسع السحابي السريع، شاهين فيجن يتكيف مع متطلباتك.",
-      d1Badge: "الأعلى أماناً",
-      d1Title: "محلي بالكامل (On-Premise)",
-      d1Desc:
-        "يعمل على خادم GPU محلي داخل منشأتك دون مغادرة أي بث فيديو لشبكتك الداخلية—مثالي للمصانع والبنوك.",
-      d1List: ["بيانات محلية بنسبة 100%", "استجابة فائقة أقل من 45ms", "يعمل حتى بدون إنترنت"],
-      d2Badge: "الأسرع توسعاً",
-      d2Title: "سحابة خاصة (Private Cloud)",
-      d2Desc:
-        "بدون صيانة خوادم محلية. اربط فروعك عبر قنوات مشفرة بخوادم GPU سحابية وتوسّع خلال دقائق.",
-      d2List: ["بدون تكلفة خوادم مسبقة", "تفعيل فوري لعدة فروع", "توسع تلقائي للقدرة الحاسوبية"],
-      d3Badge: "الجمع بين الميزتين",
-      d3Title: "نشر هجين (Hybrid)",
-      d3Desc:
-        "معالجة الفيديو الخام محلياً ومزامنة البيانات التحليلية والتنبيهات الخفيفة فقط إلى لوحة القيادة السحابية.",
-      d3List: ["توفير 95% من استهلاك الإنترنت", "تحليلات مركزية للإدارة العليا", "خصوصية محلية + سهولة السحابة"]
-    },
-    leadership: {
-      kicker: "05 / القيادة التنفيذية",
-      title: "قيادة تجمع بين أبحاث الرؤية الحاسوبية والهندسة التطبيقية",
-      role: "المؤسس والرئيس التنفيذي (CEO)",
-      name: "معاذ معري",
-      headline: "باحث دكتوراه في الرؤية الحاسوبية · جامعة إسطنبول التقنية (ITU)",
-      bio1:
-        "معاذ معري هو المؤسس والرئيس التنفيذي لشركة شاهين فيجن، وباحث دكتوراه في علوم الحاسوب بجامعة إسطنبول التقنية (ITU). حاصل على ماجستير في هندسة المعلومات والاتصالات من جامعة إسطنبول التقنية، وبكالوريوس في هندسة الميكاترونكس من جامعة يلدز التقنية (بمعدل 3.54/4.0، المرتبة الثانية من أصل 120 بمرتبة الشرف العليا).",
-      bio2:
-        "يجمع بين أحدث أبحاث التعلم العميق—مع أبحاث محكّمة في مؤتمرات IEEE حول النماذج التأسيسية والتتبع البصري الفوري—وبين الخبرة العملية في أنظمة الذكاء الاصطناعي الطرفي (NVIDIA Jetson) والروبوتات والطائرات المسيّرة، ليقود رؤية شاهين فيجن نحو ذكاء فيديو مؤسسي دقيق وآمن وسهل النشر.",
-      cred1: "دكتوراه علوم الحاسوب · ITU",
-      cred2: "3 أبحاث محكّمة (IEEE)",
-      cred3: "الذكاء الطرفي NVIDIA Jetson",
-      cred4: "إسطنبول، تركيا",
-      btnEmail: "تواصل مع الرئيس التنفيذي",
-      btnLinkedin: "لينكدإن",
-      btnPortfolio: "الملف البحثي"
-    },
-    pilot: {
-      kicker: "06 / تجربة مجانية لـ 7 أيام",
-      title: "جرّب شاهين فيجن مباشرة على كاميراتك الحقيقية",
-      subtitle:
-        "اربط 2 إلى 4 من كاميراتك الحالية لمدة 7 أيام مجاناً واحصل على تقرير أداء حقيقي قبل أي التزام.",
-      b1: "بدون تركيب أي أجهزة أو كاميرات جديدة",
-      b2: "تفعيل التنبيهات المباشرة خلال 24 ساعة",
-      b3: "معايرة نماذج الذكاء الاصطناعي لبيئة موقعك",
-      b4: "تقرير دقة وعائد استثمار كامل بعد 7 أيام",
-      formTitle: "احجز عرضك المباشر والتجربة المجانية",
-      nameLbl: "الاسم الكامل",
-      namePh: "مثال: معاذ معري",
-      companyLbl: "الشركة / المؤسسة",
-      companyPh: "مثال: شركة الأفق اللوجستية",
-      emailLbl: "البريد الإلكتروني للعمل",
-      emailPh: "name@company.com",
-      camsLbl: "عدد الكاميرات",
-      camsOpt1: "1 – 15 كاميرا",
-      camsOpt2: "16 – 50 كاميرا",
-      camsOpt3: "51 – 250 كاميرا",
-      camsOpt4: "أكثر من 250 كاميرا",
-      moduleLbl: "الحل الأساسي المطلوب",
-      notesLbl: "تفاصيل الموقع أو حالات الاستخدام",
-      notesPh: "أخبرنا بما تريد اكتشافه (مثل: خوذ السلامة، طوابير المتجر، كشف التسلل)...",
-      submitBtn: "اطلب تجربة مجانية لـ 7 أيام",
-      successTitle: "تم استلام طلب التجربة بنجاح!",
-      successDesc:
-        "شكراً لك! سيتواصل معك فريق هندسة الرؤية الحاسوبية لدينا خلال 24 ساعة لجدولة العرض المباشر."
-    },
-    footer: {
-      desc:
-        "منصة الجيل القادم لتحليلات الفيديو بالذكاء الاصطناعي التي تحوّل كاميرات المراقبة الحالية إلى ذكاء تشغيلي وأمني فوري.",
-      colProduct: "الحلول",
-      colCompany: "المنصة",
-      colRegions: "التواجد والتواصل",
-      regions: "إسطنبول • دبي • الرياض • عالمياً",
-      rights: "© 2026 شاهين فيجن (Shaheen Vision). جميع الحقوق محفوظة."
-    }
+    "meta.title": "شاهين فيجن — رؤية حاسوبية للعمليات على أرض الواقع",
+    "nav.why": "لماذا", "nav.industries": "القطاعات", "nav.capabilities": "القدرات", "nav.pilot": "التجربة",
+    "nav.privacy": "الخصوصية", "nav.founder": "المؤسس", "nav.cta": "اطلب تجربة", "nav.menu": "القائمة",
+
+    "hero.eyebrow": "رؤية حاسوبية للعمليات على أرض الواقع",
+    "hero.title": "اجعل كل كاميرا <em>شريكاً يقظاً.</em>",
+    "hero.sub": "يقرأ شاهين فيجن الفيديو الذي تسجّله كاميراتك أصلاً، ويخبر فريقك بما يهمّ — ثغرات السلامة، والطوابير، والتسلّل، والهدر — بلغة واضحة ولحظة حدوثه.",
+    "hero.cta1": "اطلب تجربة مجانية", "hero.cta2": "شاهده حسب القطاع",
+    "hero.s1n": "8", "hero.s1": "قدرات ذكاء اصطناعي متخصّصة",
+    "hero.s2n": "3", "hero.s2": "لغات: العربية · الإنجليزية · التركية",
+    "hero.s3n": "0", "hero.s3": "كاميرات جديدة مطلوبة",
+    "eye.e1": "خوذة مفقودة · المنطقة B", "eye.e2": "طابور أكثر من 6 · الصندوق 3", "eye.e3": "فتح البوابة · 02:14", "eye.e4": "قراءة لوحة · 34 ABC 120",
+
+    "why.kicker": "لماذا يهمّ ذلك",
+    "why.title": "معظم التسجيلات تُحفَظ — <em>ولا يشاهدها أحد.</em>",
+    "why.p1t": "الحوادث تُكتشف متأخّرة", "why.p1": "تُراجَع التسجيلات بعد وقوع المشكلة، حين تكون قد تحوّلت إلى خسارة.",
+    "why.p2t": "لا أحد يراقب كل الشاشات", "why.p2": "ينخفض التركيز بعد دقائق من المراقبة، والشاشات تزداد أسرع من عدد الموظفين.",
+    "why.p3t": "لا أرقام من أرض العمل", "why.p3": "عدد الزوّار وأوقات الانتظار والالتزام بالتعليمات تبقى تخمينات بدل بيانات يمكن العمل بها.",
+
+    "ind.kicker": "حسب القطاع",
+    "ind.title": "اختر موقعك. وشاهد <em>ما يلاحظه شاهين.</em>",
+    "ind.notices": "ما يلاحظه شاهين", "ind.outcome": "النتيجة",
+    "ind.retail": "التجزئة", "ind.retail.lead": "من المدخل حتى صندوق الدفع.",
+    "ind.retail.n1": "يعدّ الزوّار ويحدّد الممرّات الأكثر ازدحاماً", "ind.retail.n2": "ينبّه إلى طوابير الدفع الطويلة قبل أن يغادر الزبائن", "ind.retail.n3": "يرسل تنبيهاً عند أي حركة بعد الإغلاق",
+    "ind.retail.out": "موظفون في المكان الذي يوجد فيه الزبائن فعلاً.",
+    "ind.factory": "المصانع", "ind.factory.lead": "قواعد السلامة تُفحَص كل ثانية.",
+    "ind.factory.n1": "خوذة أو سترة أو قفّازات مفقودة في المناطق المحدّدة", "ind.factory.n2": "أشخاص يدخلون مناطق خطر الآلات", "ind.factory.n3": "علامات مبكرة على الدخان أو الحريق",
+    "ind.factory.out": "حوادث أقل وسجلات تدقيق أنظف.",
+    "ind.logistics": "اللوجستيات", "ind.logistics.lead": "البوابات والأرصفة والساحات تحت السيطرة.",
+    "ind.logistics.n1": "يقرأ لوحات السيارات عند الدخول والخروج", "ind.logistics.n2": "يقيس زمن التحميل عند كل رصيف", "ind.logistics.n3": "يكتشف طرق الطوارئ المسدودة",
+    "ind.logistics.out": "تسليم أسرع وسجلّ لكل مركبة.",
+    "ind.kitchen": "المطابخ", "ind.kitchen.lead": "معايير النظافة في كل وردية.",
+    "ind.kitchen.n1": "الالتزام بغطاء الشعر والكمامة والقفّازات", "ind.kitchen.n2": "الحشرات والانسكابات المتروكة", "ind.kitchen.n3": "أشخاص غير مصرّح لهم في مناطق التحضير",
+    "ind.kitchen.out": "مطابخ جاهزة للتفتيش كل يوم.",
+    "ind.farm": "المزارع", "ind.farm.lead": "عين على المواشي والسياج.",
+    "ind.farm.n1": "يعدّ الحيوانات ويلاحظ السلوك غير المعتاد", "ind.farm.n2": "يراقب الأسوار والبوابات طوال الليل", "ind.farm.n3": "يراقب المعدّات ومناطق التخزين",
+    "ind.farm.out": "اكتشاف المشكلات مبكراً دون دوريات إضافية.",
+
+    "cap.kicker": "القدرات",
+    "cap.title": "ثمانية نماذج متخصّصة. <em>نظام واحد هادئ.</em>",
+    "cap.sub": "ابدأ بما تحتاجه، وأضف غيره لاحقاً على الكاميرات نفسها.",
+    "cap.guard": "التسلّل والتسكّع واختراق السياج، بمناطق ترسمها بنفسك.",
+    "cap.safety": "معدّات الوقاية ومناطق الخطر في المواقع الصناعية والإنشائية.",
+    "cap.retail": "عدد الزوّار، وخرائط الحرارة، ومدة البقاء، وطول الطوابير.",
+    "cap.auto": "قراءة لوحات السيارات، وعدّ المركبات، وإشغال المواقف.",
+    "cap.kitchen": "الالتزام بالنظافة واللباس في تحضير الطعام.",
+    "cap.inspect": "فحص بصري لجودة المنتجات على خط الإنتاج.",
+    "cap.reid": "يتتبّع الشخص نفسه عبر عدة كاميرات، مع ضوابط للخصوصية.",
+    "cap.agro": "عدّ المواشي وسلوكها وأمن المزرعة.",
+
+    "plan.kicker": "كيف تجري التجربة",
+    "plan.title": "سبعة أيام، كاميراتك، <em>وإجابة واضحة.</em>",
+    "plan.d1": "اليوم 1", "plan.d1t": "اجتماع الانطلاق", "plan.d1x": "نتّفق على الأهداف ونختار معاً من 2 إلى 4 كاميرات.",
+    "plan.d2": "اليوم 2", "plan.d2t": "اتصال آمن", "plan.d2x": "رابط محميّ بجهاز التسجيل لديك، دون أي أجهزة جديدة.",
+    "plan.d3": "الأيام 3–6", "plan.d3t": "تعلّم وضبط", "plan.d3x": "تُضبط النماذج على إضاءة موقعك وزواياه وقواعده.",
+    "plan.d4": "اليوم 7", "plan.d4t": "تقرير النتائج", "plan.d4x": "الدقّة، والأحداث المكتشفة، والقيمة التي تحقّقها لموقعك.",
+    "plan.note": "التجربة مجانية ولا تُلزمك بشيء.",
+
+    "priv.kicker": "الخصوصية والتشغيل",
+    "priv.title": "يبقى الفيديو <em>تحت سيطرتك.</em>",
+    "priv.c1": "يعمل بالكامل داخل منشأتك إن أردت", "priv.c2": "يمكن تمويه الوجوه في المقاطع المحفوظة",
+    "priv.c3": "احتفظ بالتنبيهات فقط — دون تسجيلات طويلة", "priv.c4": "صلاحيات حسب الدور وسجلّ تدقيق كامل",
+    "priv.o1": "جهاز في الموقع", "priv.o1x": "حاسوب طرفي صغير بجانب جهاز التسجيل. الفيديو لا يغادر المبنى.",
+    "priv.o2": "سحابة خاصة", "priv.o2x": "بيئة مخصّصة ومعزولة للفرق متعدّدة الفروع.",
+    "priv.o3": "هجين", "priv.o3x": "المعالجة في الموقع، ولوحات المتابعة والتقارير في السحابة.",
+
+    "fd.kicker": "المؤسس",
+    "fd.quote": "أسّستُ شاهين فيجن لأوصل رؤية حاسوبية بمستوى الأبحاث إلى الأماكن الأكثر حاجة إليها — ببساطة وبخصوصية.",
+    "fd.name": "Muaz Mearri", "fd.role": "المؤسس والرئيس التنفيذي",
+    "fd.bio": "باحث دكتوراه في علوم الحاسوب في جامعة إسطنبول التقنية (ITU)، حاصل على الماجستير من الجامعة نفسها وعلى بكالوريوس هندسة الميكاترونكس من جامعة يلدز التقنية (الثاني من بين 120، مرتبة الشرف العليا). تتناول أبحاثه المنشورة في IEEE النماذج الأساسية والتجزئة وتتبّع الأجسام في الزمن الحقيقي، إلى جانب خبرة عملية في الذكاء الاصطناعي الطرفي على NVIDIA Jetson والروبوتات والطائرات المسيّرة.",
+    "fd.c1": "دكتوراه · ITU", "fd.c2": "3 أبحاث في IEEE", "fd.c3": "ذكاء طرفي · NVIDIA Jetson", "fd.c4": "إسطنبول، تركيا",
+    "fd.email": "البريد", "fd.linkedin": "لينكدإن", "fd.portfolio": "ملف الأبحاث",
+
+    "faq.kicker": "أسئلة",
+    "faq.title": "من المفيد <em>أن تعرف.</em>",
+    "faq.q1": "هل أحتاج إلى كاميرات جديدة؟", "faq.a1": "لا. يعمل شاهين مع معظم كاميرات IP وأجهزة التسجيل التي توفّر بثّ RTSP أو ONVIF.",
+    "faq.q2": "أين تتم معالجة الفيديو؟", "faq.a2": "على جهاز صغير في موقعك، أو في سحابة خاصة، أو مزيج منهما — أنت تختار.",
+    "faq.q3": "كيف تصل التنبيهات؟", "faq.a3": "على لوحة المتابعة، أو عبر واتساب أو البريد، أو من خلال واجهة API إلى أنظمتك.",
+    "faq.q4": "ما اللغات التي تدعمها لوحة المتابعة؟", "faq.a4": "العربية والإنجليزية والتركية.",
+    "faq.q5": "كم تكلّف التجربة؟", "faq.a5": "لا شيء. تجربة الأيام السبعة مجانية ودون أي التزام بالاستمرار.",
+
+    "ct.kicker": "ابدأ من هنا",
+    "ct.title": "حدّثنا عن <em>موقعك.</em>",
+    "ct.sub": "نردّ خلال يوم عمل واحد لنخطّط لتجربتك المجانية.",
+    "ct.name": "الاسم الكامل", "ct.company": "الشركة", "ct.email": "بريد العمل",
+    "ct.cams": "عدد الكاميرات", "ct.cams1": "1–15", "ct.cams2": "16–50", "ct.cams3": "51–250", "ct.cams4": "أكثر من 250",
+    "ct.industry": "القطاع", "ct.other": "غير ذلك",
+    "ct.msg": "ما الذي تريد حلّه؟", "ct.msgPh": "مثال: الالتزام بمعدّات الوقاية في ورشتين",
+    "ct.send": "أرسل الطلب", "ct.hint": "عند الإرسال يُفتح تطبيق البريد لديك وفيه كل التفاصيل.",
+    "ct.mailSubject": "طلب تجربة",
+    "ct.direct": "أو راسلنا مباشرة",
+
+    "ft.tag": "ذكاء الفيديو للعمليات على أرض الواقع.",
+    "ft.rights": "© 2026 شاهين فيجن. إسطنبول، تركيا."
   },
 
   tr: {
-    dir: "ltr",
-    lang: "tr",
-    brandName: "Shaheen Vision",
-    brandTag: "YAPAY ZEKA VİDEO ANALİTİĞİ",
-    nav: {
-      platform: "Platform",
-      solutions: "Çözümler",
-      command: "Komuta Merkezi",
-      deployment: "Kurulum",
-      leadership: "Liderlik",
-      pilot: "7 Günlük Pilot",
-      bookDemo: "Demo Talep Et"
-    },
-    hero: {
-      badge: "Mevcut Tüm CCTV, NVR, DVR ve RTSP Kameralarla Uyumlu",
-      titleStart: "Her Kamerayı",
-      titleAccent: "Gerçek Zamanlı Zekaya Dönüştürün",
-      subtitle:
-        "Shaheen Vision, mevcut güvenlik kameralarınızı yeni donanım gerektirmeden otonom bir yapay zeka ağına dönüştürür; güvenlik tehditlerini, İSG ihlallerini ve operasyonel darboğazları milisaniyeler içinde tespit eder.",
-      ctaPrimary: "Ücretsiz 7 Günlük Pilot Başlat",
-      ctaSecondary: "YZ Modüllerini İncele",
-      stat1Val: "%99.4",
-      stat1Lbl: "Tespit Doğruluğu",
-      stat2Val: "<45ms",
-      stat2Lbl: "Uç İşleme Gecikmesi",
-      stat3Val: "0",
-      stat3Lbl: "Yeni Kamera Maliyeti",
-      stat4Val: "7/24",
-      stat4Lbl: "Otonom Uyarılar",
-      hudTitle: "CANLI YAPAY ZEKA MOTORU — SHAHEEN CORE v4.2",
-      hudStatus: "AKTİF • 30 FPS",
-      modeGuard: "Güvenlik",
-      modeSafety: "İSG / KKD",
-      modeRetail: "Perakende",
-      modeAuto: "Plaka ANPR",
-      hudAlertsTitle: "Canlı Olay Akışı"
-    },
-    how: {
-      kicker: "01 / SIFIR DONANIM DEĞİŞİMİ",
-      title: "Mevcut Kameralarınızla 30 Dakikada Yayında",
-      subtitle:
-        "Altyapınızı değiştirmeden mevcut RTSP, ONVIF, NVR veya DVR akışlarınızı bağlayın ve kurumsal bilgisayarlı görü gücünü anında açın.",
-      s1Num: "ADIM 01",
-      s1Title: "Mevcut Akışları Bağlayın",
-      s1Desc:
-        "Herhangi bir IP kamera, NVR veya DVR sistemine standart RTSP/ONVIF protokolleriyle bağlanın; özel kamera gerekmez.",
-      s2Num: "ADIM 02",
-      s2Title: "Shaheen YZ Canlı Analiz Eder",
-      s2Desc:
-        "Özelleşmiş derin öğrenme modelleri nesneleri, KKD ekipmanlarını, kuyrukları, plakaları ve ihlalleri gerçek zamanlı tespit eder.",
-      s3Num: "ADIM 03",
-      s3Title: "Anlık Uyarılar ve Raporlar",
-      s3Desc:
-        "Video kanıtlı WhatsApp, Telegram, e-posta veya webhook bildirimleri ile otomatik günlük KPI raporları alın."
-    },
-    solutions: {
-      kicker: "02 / YAPAY ZEKA MODÜLLERİ",
-      title: "8 Uzman Yapay Zeka Modülü. Tek Birleşik Platform.",
-      subtitle:
-        "Bugün ihtiyacınız olan modülleri devreye alın, tüm şubeleriniz ve kameralarınız genelinde zahmetsizce ölçeklenin.",
-      filterAll: "Tüm Modüller",
-      filterSecurity: "Güvenlik ve Erişim",
-      filterOperations: "Operasyon ve Sanayi",
-      filterCommercial: "Perakende ve Restoran",
-      cards: [
-        {
-          id: "guard",
-          cat: "security",
-          badge: "GÜVENLİK",
-          name: "Shaheen Guard",
-          desc: "Sanal sınır ihlali, izinsiz giriş, şüpheli bekleme (loitering) ve erken yangın/duman tespiti ile 7/24 çevre güvenliği.",
-          tags: ["Sınır İhlali", "Bekleme Tespiti", "Yangın & Duman"]
-        },
-        {
-          id: "safety",
-          cat: "operations",
-          badge: "İSG VE GÜVENLİK",
-          name: "Shaheen Safety",
-          desc: "Otomatik KKD (baret, yelek, eldiven) denetimi, forklift-yaya yakınlık uyarıları ve tehlikeli bölge takibi.",
-          tags: ["KKD / Baret", "Tehlike Bölgesi", "Forklift Güvenliği"]
-        },
-        {
-          id: "retail",
-          cat: "commercial",
-          badge: "PERAKENDE & AVM",
-          name: "Shaheen Retail",
-          desc: "Yüksek doğruluklu ziyaretçi sayımı, ısı haritaları, kasa kuyruk uyarıları ve mağaza dönüşüm analitiği.",
-          tags: ["Ziyaretçi Sayımı", "Isı Haritası", "Kuyruk Analizi"]
-        },
-        {
-          id: "auto",
-          cat: "security",
-          badge: "TRAFİK & OTO",
-          name: "Shaheen Auto",
-          desc: "Yüksek hızlı ANPR plaka tanıma, akıllı otopark doluluk takibi, araç sınıflandırma ve servis süresi analizi.",
-          tags: ["ANPR Plaka", "Akıllı Otopark", "Servis Analizi"]
-        },
-        {
-          id: "kitchen",
-          cat: "commercial",
-          badge: "GIDA & RESTORAN",
-          name: "Shaheen Kitchen",
-          desc: "Hijyen standartları, bone ve eldiven uyumu, sipariş hazırlık tutarlılığı ve servis hızı takibi.",
-          tags: ["Hijyen YZ", "Hazırlık Hızı", "Standart Denetim"]
-        },
-        {
-          id: "inspect",
-          cat: "operations",
-          badge: "ÜRETİM & KALİTE",
-          name: "Shaheen Inspect",
-          desc: "Görsel kalite kontrol, üretim hattı ürün sayımı, yüzey kusur tespiti ve hat duruş analizi.",
-          tags: ["Kusur Tespiti", "Hat Sayımı", "OEE Metrikleri"]
-        },
-        {
-          id: "face",
-          cat: "security",
-          badge: "KİMLİK & RE-ID",
-          name: "Shaheen ReID",
-          desc: "Kameralar arası kişi yeniden tanıma (ReID), VIP karşılama bildirimleri ve gizlilik odaklı erişim doğrulama.",
-          tags: ["Çoklu Kamera ReID", "VIP Bildirimi", "Gizlilik Maskeleme"]
-        },
-        {
-          id: "agro",
-          cat: "operations",
-          badge: "TARIM TEKNOLOJİSİ",
-          name: "Shaheen Agro",
-          desc: "Kümes ve hayvancılık tesisleri için otomatik sayım, sürü dağılımı ve ısı stresi erken uyarı sistemi.",
-          tags: ["Hayvan Sayımı", "Isı Stresi", "Erken Uyarı"]
-        }
-      ]
-    },
-    command: {
-      kicker: "03 / BİRLEŞİK KOMUTA MERKEZİ",
-      title: "Tüm Şubeler. Binlerce Kamera. Tek Canlı Ekran.",
-      subtitle:
-        "Yorucu manuel kamera izleme duvarlarını, yalnızca kritik olayları öne çıkaran akıllı bir komuta merkeziyle değiştirin.",
-      f1Title: "Çok Şubeli Coğrafi Harita",
-      f1Desc: "Farklı şehirlerdeki fabrika, mağaza ve depolarınızı tek bir merkezi arayüzden yönetin.",
-      f2Title: "WhatsApp ve API Anlık Uyarıları",
-      f2Desc: "İşaretlenmiş video kliplerini ve önem derecelerini anında WhatsApp, Slack veya ERP sisteminize alın.",
-      f3Title: "KVKK & GDPR Gizlilik Modu",
-      f3Desc: "Otomatik yüz ve plaka bulanıklaştırma seçenekleriyle tam veri gizliliği uyumu.",
-      f4Title: "Yönetici KPI Panoları",
-      f4Desc: "Dışa aktarılabilir vardiya raporları, İSG uyum skorları, yoğun saat grafikleri ve kamera bazlı ROI.",
-      metricCameras: "Aktif Akış",
-      metricEvents: "Bugünkü Olay",
-      metricSaved: "Ort. Yanıt",
-      metricCompliance: "İSG Uyumu"
-    },
-    deployment: {
-      kicker: "04 / ESNEK MİMARİ",
-      title: "Güvenlik Politikanıza En Uygun Kurulum Modeli",
-      subtitle:
-        "Video verileriniz ister tamamen yerel ağınızda kalsın ister bulutta ölçeklensin, Shaheen Vision altyapınıza uyum sağlar.",
-      d1Badge: "EN GÜVENLİ",
-      d1Title: "Yerel Sunucu (On-Premise)",
-      d1Desc:
-        "Kendi NVIDIA GPU sunucunuzda veya edge cihazınızda çalışır. Hiçbir görüntü yerel ağınızdan dışarı çıkmaz.",
-      d1List: ["%100 yerel veri güvenliği", "<45ms ultra düşük gecikme", "İnternet olmadan da çalışır"],
-      d2Badge: "EN HIZLI ÖLÇEK",
-      d2Title: "Özel Bulut (Private Cloud)",
-      d2Desc:
-        "Yerel sunucu bakımı yok. Şifreli tünellerle özel bulut GPU'larına bağlanın ve tüm şubeleri hızla devreye alın.",
-      d2List: ["Sıfır sunucu yatırımı", "Anında çok şubeli kurulum", "Otomatik ölçeklenen GPU"],
-      d3Badge: "EN DENGELİ",
-      d3Title: "Hibrit Kurumsal",
-      d3Desc:
-        "Ham video yerel uç cihazlarda işlenir; yalnızca hafif analiz verileri ve uyarılar merkezi bulut paneline aktarılır.",
-      d3List: ["%95 daha az bant genişliği", "Merkezi genel merkez raporlama", "Yerel gizlilik + bulut kolaylığı"]
-    },
-    leadership: {
-      kicker: "05 / LİDERLİK",
-      title: "Bilgisayarlı Görü Araştırmaları ve Gerçek Saha Mühendisliği",
-      role: "KURUCU VE CEO",
-      name: "Muaz Mearri",
-      headline: "Bilgisayarlı Görü Doktora Araştırmacısı · İstanbul Teknik Üniversitesi (İTÜ)",
-      bio1:
-        "Muaz Mearri, Shaheen Vision'ın Kurucusu ve CEO'su olup İstanbul Teknik Üniversitesi (İTÜ) Bilgisayar Mühendisliği bölümünde doktora araştırmacısıdır. İTÜ Bilgi ve Haberleşme Mühendisliği yüksek lisansına ve Yıldız Teknik Üniversitesi Mekatronik Mühendisliği lisans derecesine (3.54/4.0 GNO, bölüm 2.'si, Yüksek Onur) sahiptir.",
-      bio2:
-        "Temel modeller, segmentasyon ve gerçek zamanlı nesne takibi alanlarındaki hakemli IEEE yayınlarını; NVIDIA Jetson uç yapay zeka, robotik ve otonom İHA sistemlerindeki saha tecrübesiyle birleştirerek Shaheen Vision'ın yüksek doğruluklu kurumsal video analitiği vizyonuna liderlik etmektedir.",
-      cred1: "Bilgisayar Bilimleri Doktora · İTÜ",
-      cred2: "3 IEEE Yayını",
-      cred3: "Uç YZ & NVIDIA Jetson",
-      cred4: "İstanbul, Türkiye",
-      btnEmail: "CEO'ya E-posta",
-      btnLinkedin: "LinkedIn",
-      btnPortfolio: "Akademik Portföy"
-    },
-    pilot: {
-      kicker: "06 / RİSKSİZ 7 GÜNLÜK PİLOT",
-      title: "Shaheen Vision'ı Kendi Kameralarınızda Canlı Test Edin",
-      subtitle:
-        "Genel sunumlarla yetinmeyin. Mevcut 2–4 kameranızı 7 gün ücretsiz bağlayın ve karar vermeden önce gerçek performans raporunu görün.",
-      b1: "Yeni donanım veya kamera kurulumu gerekmez",
-      b2: "24 saat içinde canlı WhatsApp ve panel uyarıları",
-      b3: "Sahanıza özel yapay zeka kalibrasyonu",
-      b4: "7 gün sonunda detaylı doğruluk ve ROI raporu",
-      formTitle: "Canlı Demo ve Ücretsiz Pilot Talep Edin",
-      nameLbl: "Ad Soyad",
-      namePh: "Örn. Muaz Mearri",
-      companyLbl: "Şirket / Kurum",
-      companyPh: "Örn. Anadolu Lojistik",
-      emailLbl: "Kurumsal E-posta",
-      emailPh: "isim@sirket.com",
-      camsLbl: "Kamera Sayısı",
-      camsOpt1: "1 – 15 Kamera",
-      camsOpt2: "16 – 50 Kamera",
-      camsOpt3: "51 – 250 Kamera",
-      camsOpt4: "250+ Kurumsal Kamera",
-      moduleLbl: "Öncelikli Çözüm Alanı",
-      notesLbl: "Saha Detayları veya Kullanım Senaryosu",
-      notesPh: "Ne tespit etmek istediğinizi yazın (ör. baret kontrolü, mağaza kuyrukları, çevre güvenliği)...",
-      submitBtn: "Ücretsiz 7 Günlük Pilot İste",
-      successTitle: "Pilot Talebiniz Alındı!",
-      successDesc:
-        "Teşekkürler! Bilgisayarlı görü mühendislik ekibimiz canlı kamera demonuzu planlamak için 24 saat içinde sizinle iletişime geçecektir."
-    },
-    footer: {
-      desc:
-        "Mevcut CCTV altyapınızı gerçek zamanlı operasyonel, İSG ve güvenlik zekasına dönüştüren yeni nesil yapay zeka video analitiği platformu.",
-      colProduct: "Çözümler",
-      colCompany: "Platform",
-      colRegions: "Bölgeler ve İletişim",
-      regions: "İstanbul • Dubai • Riyad • Global",
-      rights: "© 2026 Shaheen Vision. Tüm hakları saklıdır."
-    }
+    "meta.title": "Shaheen Vision — Sahadaki operasyonlar için bilgisayarlı görü",
+    "nav.why": "Neden", "nav.industries": "Sektörler", "nav.capabilities": "Yetenekler", "nav.pilot": "Pilot",
+    "nav.privacy": "Gizlilik", "nav.founder": "Kurucu", "nav.cta": "Pilot talep et", "nav.menu": "Menü",
+
+    "hero.eyebrow": "Sahadaki operasyonlar için bilgisayarlı görü",
+    "hero.title": "Her kamerayı <em>uyanık bir ortağa</em> dönüştürün.",
+    "hero.sub": "Shaheen Vision, kameralarınızın zaten kaydettiği görüntüyü okur ve ekibinize önemli olanı — güvenlik açıklarını, kuyrukları, izinsiz girişleri, israfı — anında ve sade bir dille bildirir.",
+    "hero.cta1": "Ücretsiz pilot talep et", "hero.cta2": "Sektöre göre incele",
+    "hero.s1n": "8", "hero.s1": "odaklı yapay zekâ yeteneği",
+    "hero.s2n": "3", "hero.s2": "dil: TR · EN · AR",
+    "hero.s3n": "0", "hero.s3": "yeni kamera gerekmez",
+    "eye.e1": "Baret yok · B Bölgesi", "eye.e2": "Kuyruk 6+ · Kasa 3", "eye.e3": "Kapı açıldı · 02:14", "eye.e4": "Plaka okundu · 34 ABC 120",
+
+    "why.kicker": "Neden önemli",
+    "why.title": "Görüntülerin çoğu kaydedilir, saklanır — ve <em>hiç izlenmez.</em>",
+    "why.p1t": "Olaylar geç fark edilir", "why.p1": "Kayıtlar bir şey ters gittikten sonra incelenir; o zaman zarar çoktan oluşmuştur.",
+    "why.p2t": "Kimse her ekranı izleyemez", "why.p2": "Dikkat birkaç dakikalık izlemeden sonra düşer, ekranlar ise personelden hızlı çoğalır.",
+    "why.p3t": "Sahadan veri gelmez", "why.p3": "Ziyaretçi sayısı, bekleme süreleri ve kurallara uyum, harekete geçilebilir veri yerine tahmin olarak kalır.",
+
+    "ind.kicker": "Sektöre göre",
+    "ind.title": "Alanınızı seçin. <em>Shaheen'in fark ettiklerini</em> görün.",
+    "ind.notices": "Shaheen'in fark ettikleri", "ind.outcome": "Sonuç",
+    "ind.retail": "Perakende", "ind.retail.lead": "Girişten kasaya kadar.",
+    "ind.retail.n1": "Ziyaretçileri sayar, en yoğun reyonları çıkarır", "ind.retail.n2": "Müşteriler ayrılmadan uzun kasa kuyruklarını bildirir", "ind.retail.n3": "Kapanıştan sonraki hareketlerde uyarır",
+    "ind.retail.out": "Personel, müşterilerin gerçekten olduğu yerde.",
+    "ind.factory": "Fabrikalar", "ind.factory.lead": "Güvenlik kuralları her saniye kontrol altında.",
+    "ind.factory.n1": "İşaretli alanlarda eksik baret, yelek veya eldiven", "ind.factory.n2": "Makine tehlike alanlarına girenler", "ind.factory.n3": "Duman veya yangının erken belirtileri",
+    "ind.factory.out": "Daha az kaza, daha temiz denetim kayıtları.",
+    "ind.logistics": "Lojistik", "ind.logistics.lead": "Kapılar, rampalar ve sahalar kontrol altında.",
+    "ind.logistics.n1": "Giriş ve çıkışta plakaları okur", "ind.logistics.n2": "Her rampada yükleme süresini ölçer", "ind.logistics.n3": "Kapanmış acil çıkış yollarını fark eder",
+    "ind.logistics.out": "Daha hızlı operasyon ve her araç için kayıt.",
+    "ind.kitchen": "Mutfaklar", "ind.kitchen.lead": "Her vardiyada hijyen standartları.",
+    "ind.kitchen.n1": "Bone, maske ve eldiven uyumu", "ind.kitchen.n2": "Haşereler ve bırakılmış dökülmeler", "ind.kitchen.n3": "Hazırlık alanında yetkisiz kişiler",
+    "ind.kitchen.out": "Her gün denetime hazır mutfaklar.",
+    "ind.farm": "Çiftlikler", "ind.farm.lead": "Hayvanlar ve çevre güvenliği gözetim altında.",
+    "ind.farm.n1": "Hayvanları sayar, olağandışı davranışı fark eder", "ind.farm.n2": "Gece boyunca çitleri ve kapıları izler", "ind.farm.n3": "Ekipman ve depo alanlarını takip eder",
+    "ind.farm.out": "Sorunlar erken yakalanır, ek devriye gerekmez.",
+
+    "cap.kicker": "Yetenekler",
+    "cap.title": "Sekiz odaklı model. <em>Tek, sessiz bir sistem.</em>",
+    "cap.sub": "İhtiyacınız olanla başlayın, diğerlerini aynı kameralara sonra ekleyin.",
+    "cap.guard": "Kendi çizdiğiniz bölgelerle izinsiz giriş, aylaklık ve çevre ihlali tespiti.",
+    "cap.safety": "Endüstriyel ve inşaat sahalarında koruyucu ekipman ve tehlike bölgeleri.",
+    "cap.retail": "Ziyaretçi sayımı, ısı haritaları, bekleme süresi ve kuyruk uzunluğu.",
+    "cap.auto": "Plaka okuma, araç sayımı ve otopark doluluğu.",
+    "cap.kitchen": "Gıda hazırlığında hijyen ve kıyafet kurallarına uyum.",
+    "cap.inspect": "Hatta ilerleyen ürünler için görsel kalite kontrolü.",
+    "cap.reid": "Gizlilik kontrolleriyle bir kişiyi birden çok kamerada takip eder.",
+    "cap.agro": "Hayvan sayımı, davranış takibi ve çiftlik güvenliği.",
+
+    "plan.kicker": "Pilot nasıl ilerler",
+    "plan.title": "Yedi gün, kendi kameralarınız, <em>net bir yanıt.</em>",
+    "plan.d1": "1. Gün", "plan.d1t": "Başlangıç görüşmesi", "plan.d1x": "Hedefleri belirler, birlikte 2–4 kamera seçeriz.",
+    "plan.d2": "2. Gün", "plan.d2t": "Güvenli bağlantı", "plan.d2x": "Kayıt cihazınıza korumalı bir bağlantı. Yeni donanım yok.",
+    "plan.d3": "3–6. Günler", "plan.d3t": "Öğrenme ve ayar", "plan.d3x": "Modeller ışığınıza, açılarınıza ve kurallarınıza göre ayarlanır.",
+    "plan.d4": "7. Gün", "plan.d4t": "Sonuç raporu", "plan.d4x": "Doğruluk, yakalanan olaylar ve alanınız için değeri.",
+    "plan.note": "Pilot ücretsizdir ve hiçbir yükümlülük getirmez.",
+
+    "priv.kicker": "Gizlilik ve kurulum",
+    "priv.title": "Görüntüleriniz <em>sizin kontrolünüzde.</em>",
+    "priv.c1": "İsterseniz tamamen kendi tesisinizde çalışır", "priv.c2": "Kaydedilen kliplerde yüzler bulanıklaştırılabilir",
+    "priv.c3": "Yalnızca uyarıları saklayın — uzun süreli kayıt yok", "priv.c4": "Role göre erişim ve eksiksiz denetim kaydı",
+    "priv.o1": "Sahada cihaz", "priv.o1x": "Kayıt cihazınızın yanında küçük bir uç bilgisayar. Görüntü binadan çıkmaz.",
+    "priv.o2": "Özel bulut", "priv.o2x": "Çok şubeli ekipler için ayrılmış, izole bir ortam.",
+    "priv.o3": "Hibrit", "priv.o3x": "İşleme sahada, paneller ve raporlar bulutta.",
+
+    "fd.kicker": "Kurucu",
+    "fd.quote": "Shaheen Vision'ı, araştırma düzeyindeki bilgisayarlı görüyü en çok ihtiyaç duyulan yerlere — sade ve gizliliğe saygılı biçimde — ulaştırmak için kurdum.",
+    "fd.name": "Muaz Mearri", "fd.role": "Kurucu & CEO",
+    "fd.bio": "İstanbul Teknik Üniversitesi'nde (İTÜ) Bilgisayar Bilimleri doktora araştırmacısı; İTÜ'den yüksek lisans ve Yıldız Teknik Üniversitesi'nden Mekatronik Mühendisliği lisans derecesine sahip (120 kişi arasında 2., Yüksek Onur). IEEE'de yayımlanan çalışmaları temel modeller, segmentasyon ve gerçek zamanlı nesne takibini kapsar; NVIDIA Jetson üzerinde uç yapay zekâ, robotik ve dronlarla uygulamalı deneyime sahiptir.",
+    "fd.c1": "Doktora · İTÜ", "fd.c2": "3 IEEE yayını", "fd.c3": "Uç YZ · NVIDIA Jetson", "fd.c4": "İstanbul, Türkiye",
+    "fd.email": "E-posta", "fd.linkedin": "LinkedIn", "fd.portfolio": "Araştırma portföyü",
+
+    "faq.kicker": "Sorular",
+    "faq.title": "Bilmekte <em>fayda var.</em>",
+    "faq.q1": "Yeni kameraya ihtiyacım var mı?", "faq.a1": "Hayır. Shaheen, RTSP veya ONVIF yayını veren çoğu IP kamera ve kayıt cihazıyla çalışır.",
+    "faq.q2": "Görüntü nerede işlenir?", "faq.a2": "Sahanızdaki küçük bir cihazda, özel bulutta ya da ikisinin karışımında — seçim sizin.",
+    "faq.q3": "Uyarılar nasıl iletilir?", "faq.a3": "Web panelinde, WhatsApp veya e-postayla ya da kendi sistemlerinize API üzerinden.",
+    "faq.q4": "Panel hangi dilleri destekliyor?", "faq.a4": "Türkçe, İngilizce ve Arapça.",
+    "faq.q5": "Pilotun maliyeti nedir?", "faq.a5": "Hiçbir şey. 7 günlük pilot ücretsizdir, devam etme zorunluluğu yoktur.",
+
+    "ct.kicker": "Buradan başlayın",
+    "ct.title": "Bize <em>alanınızı</em> anlatın.",
+    "ct.sub": "Ücretsiz pilotunuzu planlamak için bir iş günü içinde dönüş yaparız.",
+    "ct.name": "Ad soyad", "ct.company": "Şirket", "ct.email": "İş e-postası",
+    "ct.cams": "Kamera sayısı", "ct.cams1": "1–15", "ct.cams2": "16–50", "ct.cams3": "51–250", "ct.cams4": "250'den fazla",
+    "ct.industry": "Sektör", "ct.other": "Diğer",
+    "ct.msg": "Neyi çözmek istiyorsunuz?", "ct.msgPh": "ör. iki atölyede KKD uyumu",
+    "ct.send": "Talebi gönder", "ct.hint": "Gönderince e-posta uygulamanız tüm bilgiler doldurulmuş olarak açılır.",
+    "ct.mailSubject": "Pilot talebi",
+    "ct.direct": "Ya da doğrudan yazın",
+
+    "ft.tag": "Sahadaki operasyonlar için yapay zekâ destekli video zekâsı.",
+    "ft.rights": "© 2026 Shaheen Vision. İstanbul, Türkiye."
   }
 };

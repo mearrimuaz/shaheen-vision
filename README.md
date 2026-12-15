@@ -1,12 +1,13 @@
-# Shaheen Vision — AI Video Intelligence
+# Shaheen Vision — Computer vision for real-world operations
 
-Official website for **Shaheen Vision**, an AI-powered video analytics platform that transforms existing CCTV, NVR, DVR, and RTSP cameras into real-time operational, safety, and security intelligence.
+Website for **Shaheen Vision**, an AI video analytics platform that turns existing IP cameras and recorders into real-time safety, security and operations insight.
 
-## Features
-- **Trilingual UI**: Full English, Arabic (with RTL layout), and Turkish support.
-- **Interactive Live AI HUD Simulator**: Switchable live detection modes (*Shaheen Guard*, *Safety PPE*, *Retail*, *Auto ANPR*) with animated bounding boxes, zone polygons, and live event alerts.
-- **8 Specialist AI Modules**: Filterable product suite (*Guard, Safety, Retail, Auto, Kitchen, Inspect, ReID, Agro*).
-- **Zero Build Step**: Pure static HTML, CSS, and JavaScript—ready for instant GitHub Pages hosting.
+## Highlights
+- **Original light editorial design**: ivory, navy ink and falcon-copper palette; Fraunces + Manrope, Readex Pro for Arabic.
+- **Trilingual**: English, Arabic (full right-to-left layout) and Turkish, remembered per visitor.
+- **Interactive industry explorer**: retail, factories, logistics, kitchens and farms.
+- **Working contact form**: opens the visitor's email app with the request filled in.
+- **Zero build step**: plain HTML, CSS and JavaScript, hosted on GitHub Pages.
 
-## Live Site
-Hosted via GitHub Pages: `https://mearrimuaz.github.io/shaheen-vision/`
+## Live site
+https://mearrimuaz.github.io/shaheen-vision/
