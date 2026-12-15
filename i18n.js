@@ -83,7 +83,6 @@ window.I18N = {
     "priv.o3": "Hybrid", "priv.o3x": "Processing on site, dashboards and reports in the cloud.",
 
     "fd.kicker": "Founder",
-    "fd.quote": "I started Shaheen Vision to bring research-grade computer vision to the places that need it most — simply, and privately.",
     "fd.name": "Muaz Mearri", "fd.role": "Founder & CEO",
     "fd.bio": "Ph.D. researcher in Computer Science at Istanbul Technical University (ITU), with an M.Sc. from ITU and a B.Sc. in Mechatronics Engineering from Yildiz Technical University (ranked 2nd of 120, High Honour). His IEEE-published work covers foundation models, segmentation and real-time object tracking, alongside hands-on edge AI on NVIDIA Jetson, robotics and drones.",
     "fd.c1": "Ph.D. · ITU", "fd.c2": "3 IEEE publications", "fd.c3": "Edge AI · NVIDIA Jetson", "fd.c4": "Istanbul, Türkiye",
@@ -279,7 +278,6 @@ window.I18N = {
     "priv.o3": "هجين", "priv.o3x": "المعالجة في الموقع، ولوحات المتابعة والتقارير في السحابة.",
 
     "fd.kicker": "المؤسس",
-    "fd.quote": "أسّستُ شاهين فيجن لأوصل رؤية حاسوبية بمستوى الأبحاث إلى الأماكن الأكثر حاجة إليها — ببساطة وبخصوصية.",
     "fd.name": "Muaz Mearri", "fd.role": "المؤسس والرئيس التنفيذي",
     "fd.bio": "باحث دكتوراه في علوم الحاسوب في جامعة إسطنبول التقنية (ITU)، حاصل على الماجستير من الجامعة نفسها وعلى بكالوريوس هندسة الميكاترونكس من جامعة يلدز التقنية (الثاني من بين 120، مرتبة الشرف العليا). تتناول أبحاثه المنشورة في IEEE النماذج الأساسية والتجزئة وتتبّع الأجسام في الزمن الحقيقي، إلى جانب خبرة عملية في الذكاء الاصطناعي الطرفي على NVIDIA Jetson والروبوتات والطائرات المسيّرة.",
     "fd.c1": "دكتوراه · ITU", "fd.c2": "3 أبحاث في IEEE", "fd.c3": "ذكاء طرفي · NVIDIA Jetson", "fd.c4": "إسطنبول، تركيا",
@@ -475,7 +473,6 @@ window.I18N = {
     "priv.o3": "Hibrit", "priv.o3x": "İşleme sahada, paneller ve raporlar bulutta.",
 
     "fd.kicker": "Kurucu",
-    "fd.quote": "Shaheen Vision'ı, araştırma düzeyindeki bilgisayarlı görüyü en çok ihtiyaç duyulan yerlere — sade ve gizliliğe saygılı biçimde — ulaştırmak için kurdum.",
     "fd.name": "Muaz Mearri", "fd.role": "Kurucu & CEO",
     "fd.bio": "İstanbul Teknik Üniversitesi'nde (İTÜ) Bilgisayar Bilimleri doktora araştırmacısı; İTÜ'den yüksek lisans ve Yıldız Teknik Üniversitesi'nden Mekatronik Mühendisliği lisans derecesine sahip (120 kişi arasında 2., Yüksek Onur). IEEE'de yayımlanan çalışmaları temel modeller, segmentasyon ve gerçek zamanlı nesne takibini kapsar; NVIDIA Jetson üzerinde uç yapay zekâ, robotik ve dronlarla uygulamalı deneyime sahiptir.",
     "fd.c1": "Doktora · İTÜ", "fd.c2": "3 IEEE yayını", "fd.c3": "Uç YZ · NVIDIA Jetson", "fd.c4": "İstanbul, Türkiye",

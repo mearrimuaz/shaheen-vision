@@ -688,3 +688,6 @@ html[data-theme="dark"] .ink em { color: var(--copper-2); }
 @media (max-width: 560px) { .brand-name { font-size: 13.5px; letter-spacing: 0; } .brand img { width: 30px; height: 30px; } }
 @media (max-width: 380px) { .brand-name span { display: none; } }
 
+
+.fd-name { font-size: 1.25rem; margin-top: 4px; }
+
