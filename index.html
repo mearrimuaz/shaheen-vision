@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261215n" />
+  <link rel="stylesheet" href="styles.css?v=20261215p" />
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -55,7 +55,7 @@
         <div class="hero-copy">
           <p class="eyebrow" data-i18n="hero.eyebrow">Computer vision for real-world operations</p>
           <h1 data-i18n-html="hero.title">Turn every camera into a <em>watchful partner.</em></h1>
-          <p class="lead" data-i18n="hero.sub"></p>
+          <p class="lead hero-sub" id="heroSub"></p>
           <div class="cta-row">
             <a href="#contact" class="btn btn-gold" data-i18n="hero.cta1">Request a free pilot</a>
             <a href="#industries" class="btn btn-line" data-i18n="hero.cta2">See it by industry</a>
@@ -87,10 +87,12 @@
             <path class="sweep" d="M200 200 L200 40 A160 160 0 0 1 338.6 120 Z" fill="url(#sweep)" />
           </svg>
           <div class="lens"><img src="assets/logo-emblem-512.webp?v=g1" alt="" width="512" height="512" /></div>
-          <span class="ping p1"><b></b><span data-i18n="eye.e1"></span></span>
-          <span class="ping p2"><b></b><span data-i18n="eye.e2"></span></span>
-          <span class="ping p3"><b></b><span data-i18n="eye.e3"></span></span>
-          <span class="ping p4"><b></b><span data-i18n="eye.e4"></span></span>
+          <div class="orbit" id="orbit">
+              <span class="slot" style="--a: -60deg"><span class="ping"><b></b><span class="ping-t"></span></span></span>
+              <span class="slot" style="--a: 30deg"><span class="ping"><b></b><span class="ping-t"></span></span></span>
+              <span class="slot" style="--a: 120deg"><span class="ping"><b></b><span class="ping-t"></span></span></span>
+              <span class="slot" style="--a: 210deg"><span class="ping"><b></b><span class="ping-t"></span></span></span>
+            </div>
         </div>
       </div>
     </section>
@@ -467,7 +469,7 @@
     </button>
   </div>
 
-  <script src="i18n.js?v=20261215n"></script>
-  <script src="app.js?v=20261215n"></script>
+  <script src="i18n.js?v=20261215p"></script>
+  <script src="app.js?v=20261215p"></script>
 </body>
 </html>

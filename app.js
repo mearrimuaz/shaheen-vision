@@ -62,6 +62,7 @@
     document.querySelectorAll("[data-wa]").forEach((a) => { a.href = waLink(); });
     if (window.botRefresh) window.botRefresh();
     if (window.rotRestart) window.rotRestart();
+    if (window.orbitRefresh) window.orbitRefresh();
     document.querySelectorAll(".langs button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
     showIndustry(industry, false);
   }
@@ -284,6 +285,21 @@
     h1.classList.add("rot");
     h1.innerHTML = '<span class="rot-lead"></span><br><span class="rot-line" aria-hidden="true"><span class="rot-w text-shine"></span><i class="caret"></i></span>';
     const L = h1.querySelector(".rot-lead"), W = h1.querySelector(".rot-w");
+    const S = document.getElementById("heroSub"); // paragraph that matches the typed word (hero.dN)
+    const sub = (n) => t(`hero.d${n}`) || t("hero.sub");
+    function showSub(n, animate) {
+      if (!S) return;
+      if (!animate || still) { S.textContent = sub(n); return; }
+      S.classList.add("out");
+      setTimeout(() => { S.textContent = sub(n); S.classList.remove("out"); }, 350);
+    }
+    function fitSub() {
+      if (!S) return;
+      S.style.minHeight = "";
+      const keep = S.textContent; let max = 0;
+      for (let n = 1; T.en[`hero.w${n}`]; n++) { S.textContent = sub(n); max = Math.max(max, S.offsetHeight); }
+      S.textContent = keep; S.style.minHeight = `${max}px`;
+    }
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const TYPE = 85, DEL = 45, HOLD = 1800, GAP = 350;
     let i = 0, timer, run = 0;
@@ -301,9 +317,12 @@
       h1.style.minHeight = `${max}px`;
     }
     async function loop(id) {
+      let first = true; // start() has already shown this word's paragraph
       try {
         for (;;) {
           const list = words(), chars = graphemes(list[i % list.length]);
+          if (!first) showSub((i % list.length) + 1, true);
+          first = false;
           if (still) { W.textContent = chars.join(""); await wait(3500, id); }
           else {
             for (let c = 1; c <= chars.length; c++) { W.textContent = chars.slice(0, c).join(""); await wait(TYPE, id); }
@@ -320,13 +339,42 @@
       L.textContent = t("hero.lead");
       h1.setAttribute("aria-label", `${t("hero.lead")} ${words().join(" · ")}`);
       W.textContent = "";
-      fit(); loop(run);
+      fit(); fitSub(); showSub((i % words().length) + 1, false); loop(run);
     }
-    let rs; window.addEventListener("resize", () => { clearTimeout(rs); rs = setTimeout(fit, 200); });
-    if (document.fonts) document.fonts.ready.then(fit); // re-measure once the web fonts have loaded
+    const refit = () => { fit(); fitSub(); };
+    let rs; window.addEventListener("resize", () => { clearTimeout(rs); rs = setTimeout(refit, 200); });
+    if (document.fonts) document.fonts.ready.then(refit); // re-measure once the web fonts have loaded
     return { start };
   })();
   window.rotRestart = () => rot && rot.start();
+
+  /* ---------- orbiting status labels: 4 slots circle the logo, each swaps to the next message in turn ---------- */
+  const orbit = (() => {
+    const pings = [...document.querySelectorAll("#orbit .ping")];
+    if (!pings.length) return null;
+    // kind of each message eye.m1..m12 (sets the dot colour)
+    const KIND = ["ai", "elec", "elec", "soft", "ai", "soft", "robot", "elec", "ai", "elec", "elec", "ai"];
+    const count = () => { let n = 0; while (T.en[`eye.m${n + 1}`]) n++; return n; };
+    const shown = pings.map((_, k) => k * 3);   // spread the starting messages across the pool
+    let next = pings.length, tick = 0, timer;
+    function paint(k) {
+      const m = shown[k] % count();
+      pings[k].querySelector(".ping-t").textContent = t(`eye.m${m + 1}`);
+      pings[k].className = `ping k-${KIND[m] || "ai"}`;
+    }
+    function step() {
+      const k = tick++ % pings.length;
+      shown[k] = next++ % count();
+      pings[k].classList.add("swap");
+      setTimeout(() => { paint(k); }, 250);
+    }
+    return {
+      refresh() { pings.forEach((_, k) => paint(k)); },
+      start() { clearInterval(timer); this.refresh(); if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) timer = setInterval(step, 2200); },
+    };
+  })();
+  if (orbit) orbit.start();
+  window.orbitRefresh = () => orbit && orbit.refresh();
 
   applyLang(lang);
 })();

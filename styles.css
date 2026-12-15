@@ -569,3 +569,30 @@ html[dir="rtl"] .svc .pj-tech { justify-content: flex-end; }
 .caret { display: inline-block; width: 3px; height: .95em; vertical-align: -.1em; margin-inline-start: .12em; border-radius: 999px; background: #fbbf24; animation: caretBlink 1s step-end infinite; }
 @keyframes caretBlink { 0%, 45% { opacity: 1; } 55%, 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .text-shine, .caret { animation: none; } }
+/* ---------- orbiting status labels around the hero logo ---------- */
+.eye { container-type: inline-size; }
+.orbit { position: absolute; inset: 0; pointer-events: none; animation: orbitSpin 48s linear infinite; z-index: 3; }
+.slot { position: absolute; left: 50%; top: 50%; width: 0; height: 0;
+  transform: rotate(var(--a)) translateX(var(--r, 45cqw)) rotate(calc(-1 * var(--a))); }
+.orbit .ping { position: absolute; left: 0; top: 0; inset-inline: auto; margin: 0; white-space: nowrap;
+  transform: translate(-50%, -50%); animation: orbitKeep 48s linear infinite;
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, .55); border: 1px solid rgba(251, 191, 36, .35); }
+html[dir="rtl"] .orbit .ping { left: 0; right: auto; }
+@keyframes orbitSpin { to { transform: rotate(360deg); } }
+@keyframes orbitKeep { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(-360deg); } }
+/* label text swap */
+.ping-t { display: inline-block; transition: opacity .25s, transform .25s; }
+.ping.swap .ping-t { opacity: 0; transform: translateY(6px); }
+.ping.k-ai b { background: #10b981; }
+.ping.k-elec b { background: #f59e0b; }
+.ping.k-soft b { background: #38bdf8; }
+.ping.k-robot b { background: #a3e635; }
+/* paragraph under the headline follows the typed word */
+.hero-sub { transition: opacity .35s ease, transform .35s ease; }
+.hero-sub.out { opacity: 0; transform: translateY(6px); }
+@media (max-width: 560px) {
+  .slot { --r: 38cqw; }
+  .orbit .ping { font-size: 10px; padding: 5px 8px; gap: 6px; }
+  html[lang="ar"] .orbit .ping { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) { .orbit, .orbit .ping { animation: none; } }
