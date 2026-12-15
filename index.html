@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261216a" />
+  <link rel="stylesheet" href="styles.css?v=20261216b" />
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -87,7 +87,19 @@
             </g>
             <path class="sweep" d="M200 200 L200 40 A160 160 0 0 1 338.6 120 Z" fill="url(#sweep)" />
           </svg>
-          <div class="lens"><img src="assets/logo-emblem-512.webp?v=g1" alt="" width="512" height="512" /></div>
+          <div class="lens">
+              <span class="ringc"></span>
+              <!-- animated scenes, one per typed word (cameras, web, mobile, electronics, PCB, motors, robots) -->
+              <div class="scenes" id="scenes">
+                <div class="sc sc-cam on"><div class="cam"><span class="person"></span><span class="det"><b>helmet ✓ 0.97</b></span><span class="scan"></span><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i></div></div>
+                <div class="sc sc-web"><div class="mw"><div class="mw-bar"><i></i><i></i><i></i></div><div class="mw-hero"><b></b><b></b><span></span></div><div class="mw-row"><u></u><u></u><u></u></div></div></div>
+                <div class="sc sc-app"><div class="ph"><div class="ph-s"><em></em><i></i><i></i><i></i><b></b></div></div><span class="notif">🔔</span></div>
+                <div class="sc sc-elec"><svg viewBox="0 0 200 160"><path class="wave" d="M10 128 Q25 104 40 128 T70 128 T100 128 T130 128 T160 128 T190 128"/><g class="pins"><path d="M66 30v12M82 30v12M98 30v12M114 30v12M130 30v12M66 98v12M82 98v12M98 98v12M114 98v12M130 98v12M44 52h12M44 66h12M44 80h12M140 52h12M140 66h12M140 80h12"/></g><rect class="chip" x="56" y="42" width="84" height="56" rx="5"/><text x="98" y="75" text-anchor="middle">ESP32</text><circle class="led l1" cx="168" cy="40" r="5"/><circle class="led l2" cx="168" cy="58" r="5"/><circle class="led l3" cx="168" cy="76" r="5"/></svg></div>
+                <div class="sc sc-pcb"><svg viewBox="0 0 200 160"><rect class="board" x="18" y="16" width="164" height="128" rx="8"/><g class="trace"><path d="M34 34h40v24h12"/><path d="M34 126h30l16-16"/><path d="M118 72h26V40h22"/><path d="M118 86h34v26h14"/><path d="M100 104v24"/><path d="M84 58V40"/></g><rect class="ic" x="82" y="56" width="36" height="48" rx="3"/><g class="via"><circle cx="34" cy="34" r="4"/><circle cx="34" cy="126" r="4"/><circle cx="166" cy="40" r="4"/><circle cx="166" cy="112" r="4"/><circle cx="100" cy="128" r="4"/><circle cx="84" cy="40" r="4"/></g></svg></div>
+                <div class="sc sc-motor"><svg viewBox="0 0 200 160"><g class="gear"><circle class="teeth" cx="100" cy="72" r="40"/><circle class="disk" cx="100" cy="72" r="33"/><circle class="spoke" cx="100" cy="72" r="20"/><circle class="hub" cx="100" cy="72" r="8"/></g><g class="gear g2"><circle class="teeth" cx="152" cy="108" r="20"/><circle class="disk" cx="152" cy="108" r="15"/><circle class="hub" cx="152" cy="108" r="5"/></g><text class="rpm" x="100" y="150" text-anchor="middle">1450 rpm · PID ✓</text></svg></div>
+                <div class="sc sc-robot"><svg viewBox="0 0 200 160"><path class="floor" d="M20 140h160"/><rect class="base" x="44" y="124" width="40" height="16" rx="3"/><g class="arm1"><rect x="58" y="70" width="12" height="56" rx="6"/><circle cx="64" cy="72" r="8"/><g class="arm2"><rect x="62" y="64" width="60" height="12" rx="6"/><circle cx="120" cy="70" r="7"/><g class="grip"><path d="M120 76v12M114 88h12M114 88v8M126 88v8"/></g></g></g><rect class="obj" x="136" y="122" width="16" height="18" rx="2"/></svg></div>
+              </div>
+            </div>
           <div class="orbit" id="orbit">
               <span class="slot" style="--a: -60deg"><span class="ping"><b></b><span class="ping-t"></span></span></span>
               <span class="slot" style="--a: 30deg"><span class="ping"><b></b><span class="ping-t"></span></span></span>
@@ -469,7 +481,7 @@
     </button>
   </div>
 
-  <script src="i18n.js?v=20261216a"></script>
-  <script src="app.js?v=20261216a"></script>
+  <script src="i18n.js?v=20261216b"></script>
+  <script src="app.js?v=20261216b"></script>
 </body>
 </html>

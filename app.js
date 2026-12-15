@@ -287,7 +287,9 @@
     const L = h1.querySelector(".rot-lead"), W = h1.querySelector(".rot-w");
     const S = document.getElementById("heroSub"); // paragraph that matches the typed word (hero.dN)
     const sub = (n) => t(`hero.d${n}`) || t("hero.sub");
+    const scenes = document.querySelectorAll("#scenes .sc"); // hero lens scene n matches typed word n
     function showSub(n, animate) {
+      scenes.forEach((s, k) => s.classList.toggle("on", k === (n - 1) % scenes.length));
       if (!S) return;
       if (!animate || still) { S.textContent = sub(n); return; }
       S.classList.add("out");

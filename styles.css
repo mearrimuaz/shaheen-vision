@@ -691,3 +691,93 @@ html[data-theme="dark"] .ink em { color: var(--copper-2); }
 
 .fd-name { font-size: 1.25rem; margin-top: 4px; }
 
+
+/* ---------- hero lens: spinning ring + animated scenes (like the portfolio), one per typed word ---------- */
+.hero .lens { overflow: visible; background: none; }
+.ringc { position: absolute; inset: -7px; border-radius: 50%; background: conic-gradient(#fbbf24, #10b981, #fde68a, #047857, #fbbf24); animation: lensTurn 8s linear infinite; opacity: .95; }
+.ringc::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: #022c22; }
+@keyframes lensTurn { to { transform: rotate(360deg); } }
+.scenes { position: relative; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; border: 4px solid #022c22;
+  background: radial-gradient(circle at 30% 25%, #0d4a3a, #03130e 72%); }
+.scenes::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(167, 243, 208, .05) 0 1px, transparent 1px 4px); }
+.sc { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; transform: scale(.8) rotate(-8deg); transition: opacity .7s ease, transform .9s cubic-bezier(.34, 1.56, .64, 1); }
+.sc.on { opacity: 1; transform: none; }
+.sc:not(.on) * { animation-play-state: paused !important; }
+.sc svg { width: 74%; overflow: visible; }
+
+/* 1 camera: worker + detection box + scan beam */
+.scenes .cam { position: relative; width: 64%; aspect-ratio: 4 / 3; border-radius: 6px; background: linear-gradient(180deg, #123a30, #061c16); overflow: hidden; border: 1px solid rgba(167, 243, 208, .25); }
+.scenes .person { position: absolute; left: 36%; bottom: 0; width: 28%; height: 72%; }
+.scenes .person::before { content: ""; position: absolute; left: 28%; top: 0; width: 44%; aspect-ratio: 1; border-radius: 50%; background: #3f6b5c; box-shadow: 0 -4px 0 2px #fbbf24; }
+.scenes .person::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 62%; border-radius: 40% 40% 0 0; background: #3f6b5c; }
+.scenes .det { position: absolute; left: 29%; top: 14%; width: 42%; height: 84%; border: 2px solid #fbbf24; border-radius: 2px; }
+.scenes .det b { position: absolute; top: -14px; left: -2px; background: #fbbf24; color: #022c22; font: 700 7.5px/1 "JetBrains Mono", monospace; padding: 2px 4px; white-space: nowrap; }
+.scenes .scan { position: absolute; left: 0; right: 0; height: 30%; background: linear-gradient(180deg, transparent, rgba(16, 185, 129, .35)); animation: scanDown 2.4s linear infinite; }
+@keyframes scanDown { from { top: -40%; } to { top: 100%; } }
+.scenes .cam i { position: absolute; width: 11px; height: 11px; border: 2px solid #a7f3d0; opacity: .8; }
+.scenes .cam .c1 { top: 5px; left: 5px; border-right: 0; border-bottom: 0; } .cam .c2 { top: 5px; right: 5px; border-left: 0; border-bottom: 0; }
+.scenes .cam .c3 { bottom: 5px; left: 5px; border-right: 0; border-top: 0; } .cam .c4 { bottom: 5px; right: 5px; border-left: 0; border-top: 0; }
+
+/* 2 web: browser window building its page */
+.scenes .mw { width: 64%; border-radius: 6px; background: #ecfdf5; overflow: hidden; box-shadow: 0 18px 40px -12px rgba(0, 0, 0, .7); }
+.scenes .mw-bar { display: flex; gap: 4px; padding: 6px 8px; background: #d1fae5; } .mw-bar i { width: 6px; height: 6px; border-radius: 50%; background: #ef4444; }
+.scenes .mw-bar i:nth-child(2) { background: #fbbf24; } .mw-bar i:nth-child(3) { background: #10b981; }
+.scenes .mw-hero { margin: 8px; height: 60px; border-radius: 4px; background: linear-gradient(120deg, #047857, #022c22); position: relative; padding: 10px; }
+.scenes .mw-hero b { display: block; height: 7px; width: 62%; border-radius: 3px; background: rgba(255, 255, 255, .95); margin-bottom: 6px; } .mw-hero b + b { width: 40%; opacity: .7; }
+.scenes .mw-hero span { position: absolute; left: 10px; bottom: 9px; width: 34px; height: 11px; border-radius: 2px; background: #fbbf24; animation: ctaPulse 2s infinite; }
+@keyframes ctaPulse { 50% { box-shadow: 0 0 0 6px rgba(251, 191, 36, .25); } }
+.scenes .mw-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 0 8px 10px; } .mw-row u { height: 24px; border-radius: 3px; background: #a7f3d0; }
+.sc-web.on .mw-row u { animation: popIn .5s cubic-bezier(.34, 1.56, .64, 1) both; } .sc-web.on .mw-row u:nth-child(2) { animation-delay: .12s; } .sc-web.on .mw-row u:nth-child(3) { animation-delay: .24s; }
+@keyframes popIn { from { transform: scale(0); } }
+
+/* 3 mobile: floating phone + ringing bell */
+.scenes .ph { width: 30%; aspect-ratio: 9 / 18; border-radius: 14px; background: #0b1f18; padding: 4px; box-shadow: 0 18px 40px -12px rgba(0, 0, 0, .8), 0 0 0 1px rgba(167, 243, 208, .3); animation: floatY 4s ease-in-out infinite; }
+.scenes .ph-s { height: 100%; border-radius: 10px; background: #ecfdf5; overflow: hidden; position: relative; }
+.scenes .ph-s em { display: block; height: 22%; background: linear-gradient(135deg, #047857, #022c22); }
+.scenes .ph-s i { display: block; margin: 8% 9% 0; height: 13%; border-radius: 4px; background: #a7f3d0; } .ph-s i:nth-of-type(2) { width: 70%; }
+.scenes .ph-s b { position: absolute; left: 9%; right: 9%; bottom: 6%; height: 8%; border-radius: 3px; background: #fbbf24; }
+.scenes .notif { position: absolute; top: 26%; right: 27%; font-size: 1.3rem; animation: bellRing 1.6s ease-in-out infinite; }
+@keyframes floatY { 50% { transform: translateY(-8px); } }
+@keyframes bellRing { 0%, 60%, 100% { transform: none; } 10%, 30% { transform: rotate(18deg); } 20%, 40% { transform: rotate(-14deg); } }
+
+/* 4 electronics: chip, blinking LEDs, signal wave */
+.sc-elec .chip { fill: #0b1f18; stroke: #10b981; stroke-width: 2; }
+.sc-elec .pins path { stroke: #fbbf24; stroke-width: 3; stroke-linecap: round; fill: none; }
+.sc-elec text { fill: #a7f3d0; font: 700 13px "JetBrains Mono", monospace; letter-spacing: .08em; }
+.sc-elec .led { fill: #10b981; animation: ledBlink 1.2s steps(2, start) infinite; } .sc-elec .l2 { fill: #fbbf24; animation-delay: .4s; } .sc-elec .l3 { fill: #ef4444; animation-delay: .8s; }
+@keyframes ledBlink { to { opacity: .15; } }
+.sc-elec .wave { fill: none; stroke: #34d399; stroke-width: 2.5; stroke-dasharray: 14 6; animation: waveRun 1s linear infinite; }
+@keyframes waveRun { to { stroke-dashoffset: -40; } }
+
+/* 5 PCB: board with copper traces drawing in */
+.sc-pcb .board { fill: #065f46; stroke: #10b981; stroke-width: 2; }
+.sc-pcb .trace path { fill: none; stroke: #fbbf24; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 120; stroke-dashoffset: 0; }
+.sc-pcb.on .trace path { animation: traceDraw 2.2s ease both; }
+.sc-pcb.on .trace path:nth-child(2) { animation-delay: .2s; } .sc-pcb.on .trace path:nth-child(3) { animation-delay: .4s; } .sc-pcb.on .trace path:nth-child(4) { animation-delay: .6s; } .sc-pcb.on .trace path:nth-child(5) { animation-delay: .8s; } .sc-pcb.on .trace path:nth-child(6) { animation-delay: 1s; }
+@keyframes traceDraw { from { stroke-dashoffset: 120; } }
+.sc-pcb .ic { fill: #0b1f18; stroke: #a7f3d0; stroke-width: 1.5; }
+.sc-pcb .via circle { fill: #fde68a; stroke: #92400e; stroke-width: 1.5; }
+
+/* 6 motor: spinning gears + readout */
+.sc-motor .gear { transform-box: fill-box; transform-origin: center; animation: gearSpin 3s linear infinite; }
+.sc-motor .g2 { animation-direction: reverse; animation-duration: 1.5s; }
+.sc-motor .teeth { fill: none; stroke: #fbbf24; stroke-width: 10; stroke-dasharray: 10 10.9; }
+.sc-motor .g2 .teeth { stroke-width: 7; stroke-dasharray: 6 4.47; }
+.sc-motor .disk { fill: #0b1f18; stroke: #fbbf24; stroke-width: 2; }
+.sc-motor .spoke { fill: none; stroke: #10b981; stroke-width: 4; stroke-dasharray: 8 7.7; }
+.sc-motor .hub { fill: #fbbf24; }
+.sc-motor .rpm { fill: #a7f3d0; font: 700 11px "JetBrains Mono", monospace; letter-spacing: .06em; }
+@keyframes gearSpin { to { transform: rotate(360deg); } }
+
+/* 7 robot: arm swinging to pick an object */
+.sc-robot .floor { stroke: rgba(167, 243, 208, .4); stroke-width: 2; }
+.sc-robot .base { fill: #0b1f18; stroke: #10b981; stroke-width: 2; }
+.sc-robot rect:not(.base):not(.obj), .sc-robot circle { fill: #fbbf24; }
+.sc-robot .grip path { stroke: #a7f3d0; stroke-width: 3; fill: none; stroke-linecap: round; }
+.sc-robot .obj { fill: #10b981; }
+.sc-robot .arm1 { transform-origin: 64px 124px; animation: armA 3.2s ease-in-out infinite; }
+.sc-robot .arm2 { transform-origin: 64px 70px; animation: armB 3.2s ease-in-out infinite; }
+@keyframes armA { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(22deg); } }
+@keyframes armB { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(38deg); } }
+
+@media (prefers-reduced-motion: reduce) { .ringc, .sc * { animation: none !important; } }
