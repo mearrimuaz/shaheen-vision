@@ -392,5 +392,25 @@
     if (!saved) setTheme(e.matches, false);
   });
 
+  /* ---------- stay up to date: browsers may keep an old copy of the page (GitHub Pages caches ~10 min).
+     Ask the server for the current page, bypassing the cache; if it lists a newer app.js version, reload once. ---------- */
+  (function autoUpdate() {
+    const mine = (document.querySelector('script[src*="app.js?v="]') || {}).src?.split("v=")[1];
+    if (!mine || !window.fetch) return;
+    async function check() {
+      try {
+        // cache: "reload" fetches from the network and refreshes the browser's stored copy, so the reload below gets the new page
+        const res = await fetch(location.pathname, { cache: "reload" });
+        const live = (await res.text()).match(/app\.js\?v=(\w+)/)?.[1];
+        if (live && live !== mine && sessionStorage.getItem("sv_reloaded_for") !== live) {
+          sessionStorage.setItem("sv_reloaded_for", live); // never loop: one reload per new version
+          location.reload();
+        }
+      } catch { /* offline: keep the current page */ }
+    }
+    setTimeout(check, 1500);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) check(); });
+  })();
+
   applyLang(lang);
 })();
