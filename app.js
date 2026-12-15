@@ -115,6 +115,19 @@
   }, { rootMargin: "-45% 0px -50% 0px" });
   navLinks.forEach((a) => { const s = document.querySelector(a.getAttribute("href")); if (s) spy.observe(s); });
 
+  /* ---------- projects filter ---------- */
+  const pjFilters = document.getElementById("pjFilters");
+  pjFilters.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-f]");
+    if (!b) return;
+    pjFilters.querySelectorAll("[data-f]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    document.querySelectorAll("#pjGrid .pj").forEach((card) => {
+      const show = b.dataset.f === "all" || card.dataset.cat === b.dataset.f;
+      card.classList.toggle("hide", !show);
+      if (show) card.classList.add("in");
+    });
+  });
+
   /* ---------- reveal on scroll ---------- */
   const rev = new IntersectionObserver((entries) => {
     entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); rev.unobserve(en.target); } });

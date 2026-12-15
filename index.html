@@ -9,7 +9,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -26,6 +26,7 @@
         <a href="#why" data-i18n="nav.why">Why</a>
         <a href="#industries" data-i18n="nav.industries">Industries</a>
         <a href="#capabilities" data-i18n="nav.capabilities">Capabilities</a>
+        <a href="#projects" data-i18n="nav.projects">Projects</a>
         <a href="#pilot" data-i18n="nav.pilot">Pilot</a>
         <a href="#privacy" data-i18n="nav.privacy">Privacy</a>
         <a href="#founder" data-i18n="nav.founder">Founder</a>
@@ -149,6 +150,74 @@
           <li class="reveal"><span class="cap-name">ReID</span><p data-i18n="cap.reid"></p></li>
           <li class="reveal"><span class="cap-name">Agro</span><p data-i18n="cap.agro"></p></li>
         </ul>
+      </div>
+    </section>
+
+    <!-- ===== projects ===== -->
+    <section class="sect" id="projects">
+      <div class="wrap">
+        <div class="head">
+          <p class="kicker" data-i18n="pj.kicker">Projects & research</p>
+          <h2 data-i18n-html="pj.title"></h2>
+          <p class="muted" data-i18n="pj.sub"></p>
+        </div>
+        <div class="pj-filters" id="pjFilters">
+          <button type="button" data-f="all" aria-pressed="true" data-i18n="pj.all">All</button>
+          <button type="button" data-f="mobility" aria-pressed="false" data-i18n="pj.fMobility">Mobility</button>
+          <button type="button" data-f="health" aria-pressed="false" data-i18n="pj.fHealth">Health</button>
+          <button type="button" data-f="robotics" aria-pressed="false" data-i18n="pj.fRobotics">Robotics</button>
+          <button type="button" data-f="industry" aria-pressed="false" data-i18n="pj.fIndustry">Industry</button>
+        </div>
+        <div class="pj-grid" id="pjGrid">
+          <article class="pj reveal" data-cat="mobility">
+            <div class="pj-art"><svg viewBox="0 0 120 80" aria-hidden="true"><path class="ln" d="M6 64h108M6 44h108" stroke-dasharray="6 6"/><rect class="sh" x="18" y="48" width="30" height="12" rx="4"/><rect class="sh" x="66" y="28" width="34" height="13" rx="4"/><rect class="bx" x="14" y="44" width="38" height="20" rx="3"/><rect class="bx" x="62" y="24" width="42" height="21" rx="3"/><circle class="dt" cx="52" cy="44" r="2.5"/></svg></div>
+            <span class="pj-tag" data-i18n="pj.fMobility">Mobility</span>
+            <h3 data-i18n="pj.cars"></h3><p data-i18n="pj.carsX"></p>
+            <ul class="pj-tech"><li>YOLO</li><li>Multi-object tracking</li><li>ANPR</li></ul>
+          </article>
+          <article class="pj reveal" data-cat="health">
+            <div class="pj-art"><svg viewBox="0 0 120 80" aria-hidden="true"><ellipse class="sh" cx="60" cy="40" rx="34" ry="28"/><path class="ln" d="M60 14v52M30 40h60"/><path class="bx" d="M64 26c10 0 16 6 16 13s-7 12-15 11-10-6-9-12 3-12 8-12z"/><circle class="dt" cx="80" cy="30" r="2.5"/></svg></div>
+            <span class="pj-tag" data-i18n="pj.fHealth">Health</span>
+            <h3 data-i18n="pj.med"></h3><p data-i18n="pj.medX"></p>
+            <ul class="pj-tech"><li>Segmentation</li><li>Foundation models</li></ul>
+          </article>
+          <article class="pj reveal" data-cat="robotics">
+            <div class="pj-art"><svg viewBox="0 0 120 80" aria-hidden="true"><path class="ln" d="M10 70h100"/><rect class="sh" x="18" y="58" width="22" height="12" rx="2"/><path class="sh" d="M29 58V36l26-14 18 12" fill="none"/><circle class="sh" cx="29" cy="36" r="4"/><circle class="sh" cx="55" cy="22" r="4"/><path class="sh" d="M73 34l6 6M73 34l-2 8" fill="none"/><path class="sh" d="M86 52h10l-2 18h-6z"/><rect class="bx" x="82" y="48" width="18" height="24" rx="3"/><circle class="dt" cx="100" cy="48" r="2.5"/></svg></div>
+            <span class="pj-tag" data-i18n="pj.fRobotics">Robotics</span>
+            <h3 data-i18n="pj.robot"></h3><p data-i18n="pj.robotX"></p>
+            <ul class="pj-tech"><li>ROS 2</li><li>Gazebo</li><li>YOLO</li></ul>
+          </article>
+          <article class="pj reveal" data-cat="robotics">
+            <div class="pj-art"><svg viewBox="0 0 120 80" aria-hidden="true"><path class="sh" d="M44 30h32M52 30l-6 10h28l-6-10" fill="none"/><circle class="sh" cx="38" cy="26" r="7"/><circle class="sh" cx="82" cy="26" r="7"/><path class="ln" d="M60 40l-22 32M60 40l22 32" stroke-dasharray="3 4"/><rect class="sh" x="52" y="62" width="14" height="8" rx="2"/><rect class="bx" x="48" y="58" width="22" height="16" rx="3"/><circle class="dt" cx="70" cy="58" r="2.5"/></svg></div>
+            <span class="pj-tag" data-i18n="pj.fRobotics">Robotics</span>
+            <h3 data-i18n="pj.drone"></h3><p data-i18n="pj.droneX"></p>
+            <ul class="pj-tech"><li>Edge AI</li><li>NVIDIA Jetson</li></ul>
+          </article>
+          <article class="pj reveal" data-cat="health">
+            <div class="pj-art"><svg viewBox="0 0 120 80" aria-hidden="true"><ellipse class="sh" cx="60" cy="40" rx="20" ry="26"/><g class="mesh"><circle cx="52" cy="34" r="1.6"/><circle cx="68" cy="34" r="1.6"/><circle cx="60" cy="42" r="1.6"/><circle cx="53" cy="52" r="1.6"/><circle cx="67" cy="52" r="1.6"/><circle cx="60" cy="24" r="1.6"/><circle cx="46" cy="44" r="1.6"/><circle cx="74" cy="44" r="1.6"/></g><path class="ln" d="M60 24L52 34L60 42L68 34ZM52 34L46 44L53 52L60 42L67 52L74 44L68 34"/><path class="bx" d="M30 12h12M30 12v10M90 12H78M90 12v10M30 68h12M30 68V58M90 68H78M90 68V58"/></svg></div>
+            <span class="pj-tag" data-i18n="pj.fHealth">Health</span>
+            <h3 data-i18n="pj.face"></h3><p data-i18n="pj.faceX"></p>
+            <ul class="pj-tech"><li>Face mesh</li><li>478 landmarks</li><li>solvePnP</li></ul>
+          </article>
+          <article class="pj reveal" data-cat="mobility">
+            <div class="pj-art"><svg viewBox="0 0 120 80" aria-hidden="true"><path class="ln" d="M0 40h120M60 0v80" stroke-dasharray="5 5"/><rect class="sh" x="98" y="8" width="10" height="24" rx="3"/><circle class="dt" cx="103" cy="14" r="2.5"/><rect class="sh" x="16" y="44" width="22" height="10" rx="3"/><rect class="sh" x="64" y="12" width="10" height="20" rx="3"/><rect class="bx" x="10" y="40" width="34" height="18" rx="3"/></svg></div>
+            <span class="pj-tag" data-i18n="pj.fMobility">Mobility</span>
+            <h3 data-i18n="pj.traffic"></h3><p data-i18n="pj.trafficX"></p>
+            <ul class="pj-tech"><li>Smart city</li><li>Analytics</li></ul>
+          </article>
+          <article class="pj reveal" data-cat="industry">
+            <div class="pj-art"><svg viewBox="0 0 120 80" aria-hidden="true"><path class="ln" d="M6 56h108M6 64h108"/><rect class="sh" x="14" y="36" width="20" height="20" rx="3"/><rect class="sh" x="50" y="36" width="20" height="20" rx="3"/><rect class="sh" x="86" y="36" width="20" height="20" rx="3"/><path class="ln" d="M56 40l8 12"/><rect class="bx" x="46" y="32" width="28" height="28" rx="3"/><circle class="dt" cx="74" cy="32" r="2.5"/></svg></div>
+            <span class="pj-tag" data-i18n="pj.fIndustry">Industry</span>
+            <h3 data-i18n="pj.defect"></h3><p data-i18n="pj.defectX"></p>
+            <ul class="pj-tech"><li>Anomaly detection</li><li>Inspection</li></ul>
+          </article>
+          <article class="pj reveal" data-cat="industry">
+            <div class="pj-art"><svg viewBox="0 0 120 80" aria-hidden="true"><path class="ln" d="M6 66h108"/><path class="sh" d="M20 66c0-14 6-22 10-26 4 4 10 12 10 26M48 66c0-12 5-19 8-22 3 3 8 10 8 22" fill="none"/><ellipse class="sh" cx="90" cy="54" rx="16" ry="9"/><circle class="sh" cx="106" cy="46" r="5"/><rect class="bx" x="70" y="38" width="44" height="28" rx="3"/><circle class="dt" cx="114" cy="38" r="2.5"/></svg></div>
+            <span class="pj-tag" data-i18n="pj.fIndustry">Industry</span>
+            <h3 data-i18n="pj.agro"></h3><p data-i18n="pj.agroX"></p>
+            <ul class="pj-tech"><li>Agriculture</li><li>Counting</li></ul>
+          </article>
+        </div>
       </div>
     </section>
 
