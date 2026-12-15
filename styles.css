@@ -559,11 +559,13 @@ html[dir="rtl"] .svc .pj-tech { justify-content: flex-end; }
   .top .btn { white-space: nowrap; }
 }
 
-/* ---------- rotating hero headline ---------- */
+/* ---------- hero headline typewriter (Al-Minhaj style) ---------- */
 .hero h1.rot { display: block; }
-.rot-a { display: inline; }
-.rot-a.in { animation: rotIn .45s ease both; }
-@keyframes rotIn { from { opacity: 0; filter: blur(4px); } to { opacity: 1; filter: none; } }
-.caret { display: inline-block; width: .09em; height: .9em; margin-inline-start: .08em; vertical-align: -.08em; background: #fbbf24; animation: caretBlink 1s steps(2, start) infinite; }
-@keyframes caretBlink { to { visibility: hidden; } }
-@media (prefers-reduced-motion: reduce) { .rot-a.in { animation: none; } .caret { animation: none; } }
+.rot-line { display: inline; }
+.rot-w { white-space: pre-wrap; padding-bottom: .08em; }
+.text-shine { background: linear-gradient(90deg, #fbbf24, #fde68a, #f59e0b, #fbbf24); background-size: 200% auto;
+  -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 4s linear infinite; }
+@keyframes shine { to { background-position: 200% center; } }
+.caret { display: inline-block; width: 3px; height: .95em; vertical-align: -.1em; margin-inline-start: .12em; border-radius: 999px; background: #fbbf24; animation: caretBlink 1s step-end infinite; }
+@keyframes caretBlink { 0%, 45% { opacity: 1; } 55%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .text-shine, .caret { animation: none; } }

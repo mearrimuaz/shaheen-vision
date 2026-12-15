@@ -275,51 +275,53 @@
   // greeting bubble on every page open, a few seconds after arriving (closing it only hides it for this view)
   setTimeout(() => { if (bot.panel.hidden) bot.teaser.hidden = false; }, 3000);
 
-  /* ---------- hero headline: rotates through services, gold part types out ---------- */
+  /* ---------- hero headline (same as Al-Minhaj): fixed white lead, then gold words typed letter by letter,
+     held, erased letter by letter, next word. Split by grapheme so Arabic marks stay on their letter. ---------- */
   const rot = (() => {
     const h1 = document.querySelector(".hero h1");
     if (!h1) return null;
-    h1.removeAttribute("data-i18n-html"); // the rotator owns this heading now
+    h1.removeAttribute("data-i18n-html"); // the typewriter owns this heading now
     h1.classList.add("rot");
-    h1.innerHTML = '<span class="rot-a" aria-hidden="true"></span><em class="rot-b" aria-hidden="true"></em><i class="caret" aria-hidden="true"></i>';
-    const A = h1.querySelector(".rot-a"), B = h1.querySelector(".rot-b");
+    h1.innerHTML = '<span class="rot-lead"></span><br><span class="rot-line" aria-hidden="true"><span class="rot-w text-shine"></span><i class="caret"></i></span>';
+    const L = h1.querySelector(".rot-lead"), W = h1.querySelector(".rot-w");
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const TYPE = 85, DEL = 45, HOLD = 1800, GAP = 350;
     let i = 0, timer, run = 0;
-    const pairs = () => { const out = []; for (let n = 1; T.en[`hero.r${n}a`]; n++) out.push([t(`hero.r${n}a`), t(`hero.r${n}b`)]); return out; };
+    const words = () => { const out = []; for (let n = 1; T.en[`hero.w${n}`]; n++) out.push(t(`hero.w${n}`)); return out; };
+    const seg = typeof Intl !== "undefined" && Intl.Segmenter ? new Intl.Segmenter(undefined, { granularity: "grapheme" }) : null;
+    const graphemes = (s) => (seg ? Array.from(seg.segment(s), (x) => x.segment) : Array.from(s));
     const wait = (ms, id) => new Promise((res, rej) => { timer = setTimeout(() => (id === run ? res() : rej()), ms); });
-    // reserve the height of the tallest phrase so the page below never jumps
+    // reserve the height of the longest word so the page below never jumps
     function fit() {
       h1.style.minHeight = "";
-      const keep = [A.textContent, B.textContent];
+      const keep = W.textContent;
       let max = 0;
-      pairs().forEach(([a, b]) => { A.textContent = a; B.textContent = ` ${b}`; max = Math.max(max, h1.offsetHeight); });
-      [A.textContent, B.textContent] = keep;
+      words().forEach((w) => { W.textContent = w; max = Math.max(max, h1.offsetHeight); });
+      W.textContent = keep;
       h1.style.minHeight = `${max}px`;
     }
     async function loop(id) {
       try {
         for (;;) {
-          const list = pairs(), [a, b] = list[i % list.length];
-          h1.setAttribute("aria-label", `${a} ${b}`);
-          // typed like a keyboard: white part, then gold part (the space belongs to the gold part so the
-          // caret, always last, sits right after the last typed letter); then erased like backspace
-          const ca = Array.from(a), cb = Array.from(` ${b}`);
-          if (still) { A.textContent = a; B.textContent = cb.join(""); await wait(4500, id); }
+          const list = words(), chars = graphemes(list[i % list.length]);
+          if (still) { W.textContent = chars.join(""); await wait(3500, id); }
           else {
-            const key = () => 45 + Math.random() * 65; // uneven, human typing rhythm
-            A.textContent = ""; B.textContent = "";
-            await wait(400, id);
-            for (let c = 1; c <= ca.length; c++) { A.textContent = ca.slice(0, c).join(""); await wait(key(), id); }
-            for (let c = 1; c <= cb.length; c++) { B.textContent = cb.slice(0, c).join(""); await wait(key(), id); }
-            await wait(2800, id);
-            for (let c = cb.length - 1; c >= 0; c--) { B.textContent = cb.slice(0, c).join(""); await wait(22, id); }
-            for (let c = ca.length - 1; c >= 0; c--) { A.textContent = ca.slice(0, c).join(""); await wait(22, id); }
+            for (let c = 1; c <= chars.length; c++) { W.textContent = chars.slice(0, c).join(""); await wait(TYPE, id); }
+            await wait(HOLD, id);
+            for (let c = chars.length - 1; c >= 0; c--) { W.textContent = chars.slice(0, c).join(""); await wait(DEL, id); }
+            await wait(GAP, id);
           }
           i++;
         }
       } catch { /* restarted (language change) */ }
     }
-    function start() { clearTimeout(timer); run++; fit(); loop(run); }
+    function start() {
+      clearTimeout(timer); run++;
+      L.textContent = t("hero.lead");
+      h1.setAttribute("aria-label", `${t("hero.lead")} ${words().join(" · ")}`);
+      W.textContent = "";
+      fit(); loop(run);
+    }
     let rs; window.addEventListener("resize", () => { clearTimeout(rs); rs = setTimeout(fit, 200); });
     if (document.fonts) document.fonts.ready.then(fit); // re-measure once the web fonts have loaded
     return { start };
