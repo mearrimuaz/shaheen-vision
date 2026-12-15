@@ -237,13 +237,13 @@
     bot.btn.setAttribute("aria-expanded", String(open));
     bot.btn.setAttribute("aria-label", t(open ? "bot.close" : "bot.open"));
     bot.teaser.hidden = true;
-    if (open) { sessionStorage.setItem("sv_teased", "1"); setTimeout(() => bot.text.focus({ preventScroll: true }), 50); }
+    if (open) setTimeout(() => bot.text.focus({ preventScroll: true }), 50);
   }
   bot.btn.addEventListener("click", () => openBot(bot.panel.hidden));
   document.getElementById("botClose").addEventListener("click", () => openBot(false));
   document.getElementById("botRestart").addEventListener("click", () => window.botReset());
   document.getElementById("botTeaserOpen").addEventListener("click", () => openBot(true));
-  document.getElementById("botTeaserX").addEventListener("click", () => { bot.teaser.hidden = true; sessionStorage.setItem("sv_teased", "1"); });
+  document.getElementById("botTeaserX").addEventListener("click", () => { bot.teaser.hidden = true; });
   bot.form.addEventListener("submit", (e) => {
     e.preventDefault();
     const q = bot.text.value.trim();
@@ -253,8 +253,8 @@
   });
   bot.log.addEventListener("click", (e) => { if (e.target.closest("[data-close]")) openBot(false); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !bot.panel.hidden) openBot(false); });
-  // greeting bubble once per visit, a few seconds after arriving
-  if (!sessionStorage.getItem("sv_teased")) setTimeout(() => { if (bot.panel.hidden) bot.teaser.hidden = false; }, 3000);
+  // greeting bubble on every page open, a few seconds after arriving (closing it only hides it for this view)
+  setTimeout(() => { if (bot.panel.hidden) bot.teaser.hidden = false; }, 3000);
 
   applyLang(lang);
 })();
